@@ -42,6 +42,96 @@
    "name": "Citrus",
    "title": "Citrus farming guide: bahar, fruit drop and citrus decline",
    "desc": "Practical guides for mandarin, sweet orange, kinnow and lime growers: ambia bahar, fruit drop and citrus decline."
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "title": "Grape farming guide: pruning, berry development and downy mildew",
+   "desc": "Practical guides for Indian grape growers: fruit pruning, berry development and downy mildew."
+  },
+  {
+   "id": "tea",
+   "name": "Tea",
+   "title": "Tea garden guide: winter care, plucking and pests",
+   "desc": "Practical guides for Indian tea growers: winter pruning, plucking season and key pests."
+  },
+  {
+   "id": "floriculture",
+   "name": "Flowers",
+   "title": "Flower farming guide: planting, quality and pests",
+   "desc": "Practical guides for rose, gerbera, carnation, chrysanthemum and marigold growers."
+  },
+  {
+   "id": "hydroponics",
+   "name": "Hydroponics",
+   "title": "Hydroponics guide: setup, nutrients and root health",
+   "desc": "Practical guides for hydroponic growers in India: setting up, nutrient management and root rot."
+  },
+  {
+   "id": "polyhouse",
+   "name": "Poly house",
+   "title": "Poly house farming guide: setup, care and pests",
+   "desc": "Practical guides for poly house and shade net growers: bed preparation, running the crop and pests."
+  },
+  {
+   "id": "pomegranate",
+   "name": "Pomegranate",
+   "title": "Pomegranate farming guide: bahar, fruit growth and blight",
+   "desc": "Practical guides for pomegranate growers: bahar treatment, fruit growth and bacterial blight."
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "title": "Coconut farming guide: palm care, nut yield and pests",
+   "desc": "Practical guides for coconut growers: pre-monsoon care, nut yield and key pests."
+  },
+  {
+   "id": "chilli",
+   "name": "Chilli",
+   "title": "Chilli farming guide: planting, flowering and leaf curl",
+   "desc": "Practical guides for chilli growers: nursery and planting, flower drop and leaf curl."
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "title": "Onion farming guide: planting, storage and disease",
+   "desc": "Practical guides for onion growers: planting, storage life and purple blotch."
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "title": "Tomato farming guide: planting, fruit quality and disease",
+   "desc": "Practical guides for tomato growers: planting, cracking and blossom end rot, leaf curl and blight."
+  },
+  {
+   "id": "papaya",
+   "name": "Papaya",
+   "title": "Papaya farming guide: planting, fruiting and ringspot virus",
+   "desc": "Practical guides for papaya growers: planting, yield and ringspot virus."
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "title": "Strawberry farming guide: planting, fruit quality and disease",
+   "desc": "Practical guides for strawberry growers: planting, fruit quality and grey mould."
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "title": "Cardamom plantation guide: care, yield and pests",
+   "desc": "Practical guides for small cardamom growers: pre-monsoon care, capsule yield and key pests."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "title": "Coffee estate guide: post-harvest care, blossom and pests",
+   "desc": "Practical guides for coffee growers: after harvest, blossom and key pests."
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "title": "Turmeric farming guide: planting, rhizome growth and disease",
+   "desc": "Practical guides for turmeric growers: planting, yield and rhizome rot."
   }
  ]
 }

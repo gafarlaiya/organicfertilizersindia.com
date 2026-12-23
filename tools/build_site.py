@@ -292,7 +292,7 @@ for crop, (cname, ctitle, cdesc) in CROPS.items():
 base = "../"
 tiles = "".join(f'<li><a href="{base}crops/{cid}/">{e(cname)}</a><span>{e(cdesc)}</span></li>' for cid, (cname, _t, cdesc) in CROPS.items())
 write("crops/index.html", page(f"Crop guides for Indian farmers | {BRAND}",
-      "Practical farming guides by crop and stage: mango, sugarcane, potato, banana, apple, cotton and citrus.",
+      "Practical farming guides by crop and stage: fruits, vegetables, plantation crops, flowers, poly house and hydroponics.",
       f'<section><div class="container article"><nav class="crumbs"><a href="{base}index.html">Home</a> › Crop guides</nav><h1>Crop guides</h1><p class="lead">Practical guides for each stage of the crop, written by the Gujarat Bio Organics crop team. Pick your crop.</p><ul class="guide-links">{tiles}</ul></div></section>',
       base, "/crops/", jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Crop guides"})))
 

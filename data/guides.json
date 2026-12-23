@@ -192,6 +192,366 @@
    "desc": "Common causes of citrus decline, from Phytophthora and poor drainage to nutrient shortage and greening, and what growers do.",
    "stage": "tree-health",
    "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-fruit-pruning-in-grapes",
+   "crop": "grapes",
+   "title": "7 things to do before fruit pruning in grapes",
+   "desc": "Seven steps before the October fruit pruning: cane maturity, bud test, rest, feeding, cleaning, pruning on time and spray planning.",
+   "stage": "pruning",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-grape-berry-development",
+   "crop": "grapes",
+   "title": "5 mistakes to avoid during grape berry development",
+   "desc": "Five mistakes that cost grape berry size, finish and price, from thinning to residue limits.",
+   "stage": "berry",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "downy-mildew-in-grapes",
+   "crop": "grapes",
+   "title": "Downy mildew in grapes: how to spot it early",
+   "desc": "When downy mildew strikes Indian vineyards, how to spot it on leaves and bunches, and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-in-the-tea-garden-during-winter",
+   "crop": "tea",
+   "title": "7 things to do in the tea garden during winter",
+   "desc": "Seven winter jobs for tea gardens: pruning cycle, cut protection, litter, soil pH, feeding, drainage and infilling.",
+   "stage": "winter",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-tea-plucking-season",
+   "crop": "tea",
+   "title": "5 mistakes to avoid during tea plucking season",
+   "desc": "Five plucking-season mistakes that cost tea quality and yield.",
+   "stage": "plucking",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "tea-mosquito-bug-and-red-spider-mite",
+   "crop": "tea",
+   "title": "Tea mosquito bug and red spider mite: what to watch for",
+   "desc": "How to spot tea mosquito bug and red spider mite in tea, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-a-flower-crop",
+   "crop": "floriculture",
+   "title": "7 things to do before planting a flower crop",
+   "desc": "Seven steps before planting rose, gerbera, carnation, chrysanthemum or marigold: market, soil, beds, organic matter, soil treatment, plants and drip.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-lower-flower-quality-and-price",
+   "crop": "floriculture",
+   "title": "5 mistakes that lower flower quality and price",
+   "desc": "Five mistakes from cutting stage to festival timing that lower the price of cut and loose flowers.",
+   "stage": "quality",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "thrips-mites-and-powdery-mildew-in-flowers",
+   "crop": "floriculture",
+   "title": "Thrips, mites and powdery mildew in flower crops",
+   "desc": "How to spot thrips, mites and powdery mildew in rose, gerbera and chrysanthemum, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-check-before-starting-a-hydroponic-farm",
+   "crop": "hydroponics",
+   "title": "7 things to check before starting a hydroponic farm",
+   "desc": "Seven checks before building a hydroponic farm in India: buyer, water, climate, system, power, meters and a clean start.",
+   "stage": "setup",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-hydroponic-nutrient-management",
+   "crop": "hydroponics",
+   "title": "5 mistakes to avoid in hydroponic nutrient management",
+   "desc": "Five common nutrient mistakes in hydroponics, from EC and pH to mixing and solubility.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "root-rot-in-hydroponics",
+   "crop": "hydroponics",
+   "title": "Root rot in hydroponics: causes and prevention",
+   "desc": "How to spot root rot in a hydroponic system, why it happens and how growers prevent it.",
+   "stage": "roots",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-in-a-poly-house",
+   "crop": "polyhouse",
+   "title": "7 things to do before planting in a poly house",
+   "desc": "Seven steps before a new poly house crop: cleaning, bed treatment, raised beds, salts, drip, sealing and seedlings.",
+   "stage": "setup",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-poly-house-farming",
+   "crop": "polyhouse",
+   "title": "5 mistakes to avoid in poly house farming",
+   "desc": "Five mistakes behind most poly house losses: same crop, heat, overwatering, salts and no buyer.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "whitefly-thrips-and-nematodes-in-poly-house",
+   "crop": "polyhouse",
+   "title": "Whitefly, thrips and nematodes in a poly house",
+   "desc": "How to spot whitefly, thrips and root-knot nematodes in a poly house, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-pomegranate-bahar",
+   "crop": "pomegranate",
+   "title": "7 things to do before pomegranate bahar",
+   "desc": "Seven steps for pomegranate bahar treatment: choosing the bahar, rest, pruning, defoliation, feeding, irrigation and trunk care.",
+   "stage": "bahar",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-pomegranate-fruit-growth",
+   "crop": "pomegranate",
+   "title": "5 mistakes to avoid during pomegranate fruit growth",
+   "desc": "Five mistakes that cause pomegranate cracking, sunburn, small fruit and borer damage.",
+   "stage": "fruit",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "bacterial-blight-in-pomegranate",
+   "crop": "pomegranate",
+   "title": "Bacterial blight (telya) in pomegranate",
+   "desc": "How to spot bacterial blight in pomegranate and what growers do to keep it out.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-coconut-palms-before-monsoon",
+   "crop": "coconut",
+   "title": "7 things to do for coconut palms before monsoon",
+   "desc": "Seven pre-monsoon jobs for coconut palms: basins, manure, feeding, crown cleaning, pest checks, drains and green manure.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "why-coconut-palms-give-fewer-nuts",
+   "crop": "coconut",
+   "title": "Why coconut palms give fewer nuts",
+   "desc": "Common reasons for low nut yield and button shedding in coconut, and what growers do.",
+   "stage": "yield",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "rhinoceros-beetle-and-red-palm-weevil-in-coconut",
+   "crop": "coconut",
+   "title": "Rhinoceros beetle and red palm weevil in coconut",
+   "desc": "How to spot rhinoceros beetle and red palm weevil damage in coconut, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-transplanting-chilli",
+   "crop": "chilli",
+   "title": "7 things to do before transplanting chilli",
+   "desc": "Seven steps for chilli nursery and planting: pro-trays, insect net, hardening, mulch beds, organic matter, border crops and timing.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-cause-flower-drop-in-chilli",
+   "crop": "chilli",
+   "title": "5 mistakes that cause flower drop in chilli",
+   "desc": "Five mistakes that make chilli flower drop worse, and what to do instead.",
+   "stage": "flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "leaf-curl-and-thrips-in-chilli",
+   "crop": "chilli",
+   "title": "Leaf curl and thrips in chilli: how to spot them",
+   "desc": "How to tell leaf curl virus, thrips and mites apart in chilli, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-transplanting-onion",
+   "crop": "onion",
+   "title": "7 things to do before transplanting onion",
+   "desc": "Seven steps for onion planting: fresh seed, nursery beds, seedling age, field, organic matter, irrigation and weeds.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-shorten-onion-storage-life",
+   "crop": "onion",
+   "title": "5 mistakes that shorten onion storage life",
+   "desc": "Five mistakes that make stored onions rot, sprout or lose weight.",
+   "stage": "bulb",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "purple-blotch-and-thrips-in-onion",
+   "crop": "onion",
+   "title": "Purple blotch and thrips in onion",
+   "desc": "How to spot purple blotch and thrips in onion, and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-transplanting-tomato",
+   "crop": "tomato",
+   "title": "7 things to do before transplanting tomato",
+   "desc": "Seven steps before transplanting tomato: seedlings, rotation, mulch beds, organic matter, staking, calcium and timing.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-cause-cracking-and-blossom-end-rot-in-tomato",
+   "crop": "tomato",
+   "title": "5 mistakes that cause cracking and blossom end rot in tomato",
+   "desc": "Five mistakes behind cracked tomatoes and blossom end rot.",
+   "stage": "fruit",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "leaf-curl-and-early-blight-in-tomato",
+   "crop": "tomato",
+   "title": "Leaf curl and early blight in tomato",
+   "desc": "How to spot tomato leaf curl virus and early blight, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-papaya",
+   "crop": "papaya",
+   "title": "7 things to do before planting papaya",
+   "desc": "Seven steps before planting papaya: drainage, raised beds, netted nursery, organic matter, timing, border crops and drip.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-lower-papaya-yield",
+   "crop": "papaya",
+   "title": "5 mistakes that lower papaya yield",
+   "desc": "Five mistakes that cost papaya growers fruit.",
+   "stage": "fruiting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "ringspot-virus-in-papaya",
+   "crop": "papaya",
+   "title": "Ringspot virus in papaya: prevention is everything",
+   "desc": "How to spot papaya ringspot virus and what growers do to keep it out.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-strawberry",
+   "crop": "strawberry",
+   "title": "7 things to do before planting strawberry",
+   "desc": "Seven steps before planting strawberry: runners, beds, organic matter, mulch, drip, depth and watering.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-lower-strawberry-fruit-quality",
+   "crop": "strawberry",
+   "title": "5 mistakes that lower strawberry fruit quality",
+   "desc": "Five mistakes that lower strawberry size, colour, sweetness and firmness.",
+   "stage": "fruiting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "grey-mould-and-powdery-mildew-in-strawberry",
+   "crop": "strawberry",
+   "title": "Grey mould and powdery mildew in strawberry",
+   "desc": "How to spot grey mould and powdery mildew in strawberry, and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-in-a-cardamom-plantation-before-monsoon",
+   "crop": "cardamom",
+   "title": "7 things to do in a cardamom plantation before monsoon",
+   "desc": "Seven pre-monsoon jobs in cardamom: trashing, shade, mulch, manure, feeding, soil acidity and drains.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "why-cardamom-capsule-yield-falls",
+   "crop": "cardamom",
+   "title": "Why cardamom capsule yield falls",
+   "desc": "Common causes of falling capsule yield in cardamom and what growers do.",
+   "stage": "yield",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "thrips-and-capsule-rot-in-cardamom",
+   "crop": "cardamom",
+   "title": "Thrips and capsule rot in cardamom",
+   "desc": "How to spot cardamom thrips and capsule rot (azhukal), and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-in-a-coffee-estate-after-harvest",
+   "crop": "coffee",
+   "title": "7 things to do in a coffee estate after harvest",
+   "desc": "Seven post-harvest jobs in coffee: stripping berries, pruning, shade, manure, liming, mulch and blossom irrigation.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-at-coffee-blossom",
+   "crop": "coffee",
+   "title": "5 mistakes to avoid at coffee blossom",
+   "desc": "Five mistakes around blossom and backing showers that cost coffee crop.",
+   "stage": "blossom",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "white-stem-borer-and-berry-borer-in-coffee",
+   "crop": "coffee",
+   "title": "White stem borer and berry borer in coffee",
+   "desc": "How to spot white stem borer and berry borer in coffee, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-turmeric",
+   "crop": "turmeric",
+   "title": "7 things to do before planting turmeric",
+   "desc": "Seven steps before planting turmeric: seed rhizomes, treatment, beds, organic matter, mulch, irrigation and rotation.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-lower-turmeric-yield",
+   "crop": "turmeric",
+   "title": "5 mistakes that lower turmeric yield",
+   "desc": "Five mistakes that cut turmeric yield and quality.",
+   "stage": "bulking",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "rhizome-rot-and-leaf-spot-in-turmeric",
+   "crop": "turmeric",
+   "title": "Rhizome rot and leaf spot in turmeric",
+   "desc": "How to spot rhizome rot and leaf spot in turmeric, and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
   }
  ]
 }
