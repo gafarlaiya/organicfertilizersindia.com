@@ -1,0 +1,4 @@
+{
+ "_readme": "Farmer reviews collected on WhatsApp. Add one entry per review. Only entries with \"consent\": true (the farmer said yes to showing it) are published to data/reviews.json. item is product:<id> or kit:<id>. Write the farmer's own words; do not add results the farmer did not report.",
+ "reviews": []
+}

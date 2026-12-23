@@ -101,6 +101,9 @@ def page(title, desc, body, base, canonical, extra_head="", pid="", lang="en"):
 <meta property="og:url" content="{SITE}{canonical}">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="{base}css/style.css">
+<link rel="manifest" href="{base}manifest.webmanifest">
+<meta name="theme-color" content="#1d5c2f">
+<link rel="apple-touch-icon" href="{base}assets/icons/icon-192.png">
 {track_head()}{extra_head}</head>
 <body data-base="{base}" data-pid="{e(pid)}">
 
@@ -139,6 +142,9 @@ def page(title, desc, body, base, canonical, extra_head="", pid="", lang="en"):
         <a href="{base}about/">About Kisan Haat</a>
         <a href="{base}crops/">Crop guides</a>
         <a href="{base}faq/">Questions and answers</a>
+        <a href="{base}crop-help/">Crop photo help</a>
+        <a href="{base}calculators/crop-calendar/">Crop stage calendar</a>
+        <a href="{base}my-list/">My list</a>
         <a href="https://b2b.gujaratbio.com">Bulk, dealer and export</a>
       </div>
     </div>
@@ -149,6 +155,8 @@ def page(title, desc, body, base, canonical, extra_head="", pid="", lang="en"):
 <a class="wa-float" href="https://wa.me/{WA}?text=Namaste%20%F0%9F%99%8F" aria-label="WhatsApp">💬</a>
 <script src="{base}js/store.js"></script>
 <script src="{base}js/tools.js"></script>
+<script src="{base}js/extras.js"></script>
+<script src="{base}js/lang.js"></script>
 </body>
 </html>
 """
@@ -325,6 +333,8 @@ for crop, (cname, ctitle, cdesc) in CROPS.items():
   {lang_switch(f"/crops/{crop}/", base)}
   <h1>{e(ctitle)}</h1>
   {body}
+  <div class="ask"><b>Something wrong with your {e(cname.lower())} crop?</b><p>Send a few photos on WhatsApp and our team will look. You can also see which kit fits each stage on the crop calendar.</p>
+  <a class="btn btn-wa" href="{base}crop-help/?crop={crop}">Send crop photos</a> <a class="btn btn-green" href="{base}calculators/crop-calendar/?crop={crop}">Crop stage calendar</a></div>
   {crop_kits(crop, cname, base)}
 </div></section>"""
     write(f"crops/{crop}/index.html", page(f"{ctitle} | {BRAND}", cdesc, html_, base, f"/crops/{crop}/",
@@ -352,7 +362,7 @@ for g in GUIDES:
   <p class="byline">Kisan Haat crop team, Gujarat Bio Organics · {e(g['date'])}</p>
   {body}
   <div class="ask"><b>Have a question about your crop?</b><p>Send your crop, stage and a photo on WhatsApp.</p>
-  <a class="btn btn-wa" href="https://wa.me/{WA}?text={e('Namaste 🙏 I read: ' + g['title'])}">Ask on WhatsApp</a></div>
+  <a class="btn btn-wa" href="https://wa.me/{WA}?text={e('Namaste 🙏 I read: ' + g['title'])}">Ask on WhatsApp</a> <a class="btn btn-green" href="{base}crop-help/?crop={g['crop']}">Send crop photos</a></div>
   <h2>More {e(cname.lower())} guides</h2>
   <ul class="guide-links">{''.join(f'<li><a href="{base}guides/{x["slug"]}/">{e(x["title"])}</a></li>' for x in sibs)}</ul>
 </div></section>"""
@@ -476,7 +486,7 @@ for k in KITS:
                  "offers": {"@type": "Offer", "price": str(k["price"]), "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": f"{SITE}/kits/{k['id']}/"}})
     write(f"kits/{k['id']}/index.html", page(f"{k['name']} | {BRAND}",
           f"{k['need']}. {len(k['components'])} products for {k['crop_label'] if k['crop'] != 'all' else 'any crop'} at {k['stage'].lower()}. {inr(k['price'])}, factory-direct.",
-          body, base, f"/kits/{k['id']}/", ld))
+          body, base, f"/kits/{k['id']}/", ld, f"kit:{k['id']}"))
 
 # kits index
 base = "../"
@@ -503,8 +513,9 @@ def calc_page(path, title, desc, intro, form, depth=2):
   <div class="calc">{form}</div>
   <p style="margin-top:16px"><a href="{base}calculators/" style="color:var(--green);font-weight:700">← All calculators</a></p>
 </div></section>"""
+    xh = f'<script defer src="{base}js/calendar.js"></script>\n' if path.endswith("crop-calendar") else ""
     write(f"{path}/index.html", page(f"{title} | {BRAND}", desc, body, base, f"/{path}/",
-          jsonld({"@context": "https://schema.org", "@type": "WebApplication", "name": title, "applicationCategory": "UtilityApplication", "operatingSystem": "Any",
+          xh + jsonld({"@context": "https://schema.org", "@type": "WebApplication", "name": title, "applicationCategory": "UtilityApplication", "operatingSystem": "Any",
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}})))
 TOOLS = [
  ("calculators/kit-finder", "Kit finder", "Pick your crop and stage to see the kits made for it, with prices.",
@@ -512,6 +523,10 @@ TOOLS = [
   '<label>Crop<select id="kf-crop"></select></label><label>Stage<select id="kf-stage"></select></label>'
   '<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="kf-any" style="width:auto"> Also show kits for any crop</label>'
   '</div><div class="grid" id="kf-out" style="margin-top:16px"><p>Loading kits…</p>'),
+ ("calculators/crop-calendar", "Crop stage calendar", "Pick your crop and sowing, planting or pruning date to see each stage, its usual dates and the kits for it.",
+  "Pick your crop and the date you sowed, planted or last pruned. You will see each stage with its usual dates and the kits made for it. Dates are typical and move with variety, region and weather.",
+  '<label>Crop<select id="cal-crop"></select></label><label><span id="cal-start">Sowing, planting or pruning date</span><input id="cal-date" type="date"></label>'
+  '</div><div id="calendar" class="calendar" style="margin-top:16px"><p>Loading…</p>'),
  ("dose-calculator", "Dose and pack calculator", "Work out how much product you need for your pump or acres, and which packs to buy.", "", ""),
  ("calculators/spray-tank", "Spray tank mix calculator", "How much product to add per tank, how many tanks for your acres and the total product needed.",
   "Enter the label dose and your tank size. Add your spray water per acre to see the tanks and total product for your field.",
@@ -705,7 +720,94 @@ write("product.html", """<!doctype html><meta charset="utf-8"><title>Redirecting
 <p><a href="products.html">All products</a></p>""")
 
 # ---------- sitemap + robots ----------
-urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/", "/crops/", "/calculators/", "/faq/"] + [f"/{p}/" for p, t, d, i_, f_ in TOOLS if f_] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + ["/kits/"] + [f"/kits/{k['id']}/" for k in KITS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + LANG_URLS + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
+
+# ---------- Hindi and Gujarati words for menus, buttons, crops and kits (tools/i18n/*.tsv) ----------
+def _tsv(name):
+    out = {}
+    fp = os.path.join(ROOT, "tools", "i18n", name)
+    for line in open(fp, encoding="utf-8"):
+        parts = line.rstrip("\n").split("\t")
+        if len(parts) == 3 and parts[0]: out[parts[0]] = {"hi": parts[1], "gu": parts[2]}
+    return out
+_LMAP, _LCROPS = {}, []
+for f_ in ("ui.tsv", "stages.tsv", "kits.tsv", "crops.tsv"):
+    m_ = _tsv(f_); _LMAP.update(m_)
+    if f_ == "crops.tsv": _LCROPS = list(m_)
+write("data/lang.json", json.dumps({"_readme": "Built from tools/i18n/*.tsv by build_site.py. Edit the tsv files, not this file.", "map": _LMAP, "crops": _LCROPS}, ensure_ascii=False))
+
+# ---------- farmer reviews: only entries with "consent": true are published ----------
+_rv_path = os.path.join(ROOT, "data", "reviews_source.json")
+_rv = json.load(open(_rv_path, encoding="utf-8")).get("reviews", []) if os.path.exists(_rv_path) else []
+write("data/reviews.json", json.dumps({"reviews": [r for r in _rv if r.get("consent") is True]}, ensure_ascii=False))
+
+# ---------- crop photo help, review form, my list ----------
+_crop_opts = "".join(f'<option value="{e(v[0])}" data-id="{c}">{e(v[0])}</option>' for c, v in sorted(CROPS.items(), key=lambda x: x[1][0]))
+base = "../"
+write("crop-help/index.html", page(f"Crop photo help | {BRAND}", "Send photos of your crop on WhatsApp and our crop team will look at the problem with you.",
+  f"""<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › Crop photo help</nav>
+  <h1>Crop photo help</h1>
+  <p class="lead">Fill in a few details, then send your photos on WhatsApp. Our crop team will look at them and reply.</p>
+  <div class="calc">
+    <label>Crop<select id="ch-crop">{_crop_opts}</select></label>
+    <label>Stage<select id="ch-stage"><option>Nursery or sowing</option><option>Early growth</option><option>Flowering</option><option>Fruit, pod or grain filling</option><option>Near harvest</option><option>After harvest</option></select></label>
+    <label>Problem<select id="ch-prob"><option>Yellow or pale leaves</option><option>Spots on leaves or fruit</option><option>Leaves curling or drying</option><option>Insects or pests seen</option><option>Flowers or fruit dropping</option><option>Slow or weak growth</option><option>Roots rotting or plant wilting</option><option>Something else</option></select></label>
+    <label>What you see, in your words<textarea id="ch-text" rows="3" placeholder="for example lower leaves turning yellow for one week"></textarea></label>
+    <label>Your village and district<input id="ch-place" placeholder="for example Mahuva, Bhavnagar"></label>
+    <label>Acres<input id="ch-acres" type="number" inputmode="decimal" step="any"></label>
+    <button class="btn btn-wa" type="button" onclick="khCropHelp()">Send photos on WhatsApp</button>
+  </div>
+  <h2>Photos that help us most</h2>
+  <ul class="benefits"><li>The whole plant, from a little distance</li><li>A close photo of the problem, on both sides of a leaf</li><li>The roots, if the plant is wilting</li><li>A wide photo of the field</li></ul>
+  <p class="note">WhatsApp opens with your details typed in. Attach your photos there before you press send. Our team may suggest a product, but the dose always comes from its label.</p>
+</div></section>
+<script>
+function khCropHelp(){{const v=id=>document.getElementById(id).value.trim();
+ const t="Namaste 🙏 Crop photo help\\nCrop: "+v("ch-crop")+"\\nStage: "+v("ch-stage")+"\\nProblem: "+v("ch-prob")+(v("ch-text")?"\\nWhat I see: "+v("ch-text"):"")+(v("ch-place")?"\\nVillage and district: "+v("ch-place"):"")+(v("ch-acres")?"\\nAcres: "+v("ch-acres"):"")+"\\n\\nI am sending photos now.";
+ window.open("https://wa.me/{WA}?text="+encodeURIComponent(t),"_blank");}}
+document.addEventListener("DOMContentLoaded",()=>{{const c=new URLSearchParams(location.search).get("crop");if(!c)return;const o=[...document.querySelectorAll("#ch-crop option")].find(x=>x.dataset.id===c);if(o)o.selected=true;}});
+</script>""", base, "/crop-help/"))
+
+write("review/index.html", page(f"Write a review | {BRAND}", "Tell other farmers what you saw after using a Kisan Haat product or kit.",
+  f"""<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › Write a review</nav>
+  <h1>Write a review</h1>
+  <p class="lead">Tell other farmers what you saw on your own farm. Your review reaches our team on WhatsApp, and we add it to the site only if you agree below.</p>
+  <div class="calc">
+    <label>Product or kit<input id="rv-item" readonly></label>
+    <label>Your name<input id="rv-name"></label>
+    <label>Your village and district<input id="rv-place" placeholder="for example Mahuva, Bhavnagar"></label>
+    <label>Crop<select id="rv-crop"><option value="">Choose your crop</option>{_crop_opts}</select></label>
+    <label>What you saw, in your words<textarea id="rv-text" rows="4"></textarea></label>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" id="rv-ok" style="width:auto;margin-top:4px"> I agree that Kisan Haat may show my name, village, crop and these words on its website.</label>
+    <button class="btn btn-wa" type="button" onclick="khReview()">Send review on WhatsApp</button>
+  </div>
+  <p class="note">Write only what you saw yourself. Results vary by farm, soil and season, and every review is shown as one farmer's own experience.</p>
+</div></section>
+<script>
+const RQ=new URLSearchParams(location.search);document.addEventListener("DOMContentLoaded",()=>{{document.getElementById("rv-item").value=RQ.get("name")||"";}});
+function khReview(){{const v=id=>document.getElementById(id).value.trim();
+ if(!v("rv-text")){{document.getElementById("rv-text").focus();document.getElementById("rv-text").placeholder="Please write what you saw";return;}}
+ const ok=document.getElementById("rv-ok").checked;
+ const t="Namaste 🙏 My review for Kisan Haat\\nItem: "+v("rv-item")+" ("+(RQ.get("item")||"")+")\\nName: "+v("rv-name")+"\\nVillage and district: "+v("rv-place")+"\\nCrop: "+v("rv-crop")+"\\nWhat I saw: "+v("rv-text")+"\\nShow on website: "+(ok?"Yes, I agree":"No, only for your team");
+ window.open("https://wa.me/{WA}?text="+encodeURIComponent(t),"_blank");}}
+</script>""", base, "/review/"))
+
+write("my-list/index.html", page(f"My list | {BRAND}", "Your saved products and kits, what you viewed recently, and your past orders to reorder.",
+  f"""<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › My list</nav>
+  <h1>My list</h1>
+  <p class="lead">Kept on this phone only. Nothing here is sent to us until you order.</p>
+  <div id="mylist"><p>Loading…</p></div>
+</div></section>""", base, "/my-list/"))
+
+# ---------- install as an app ----------
+write("manifest.webmanifest", json.dumps({"name": f"{BRAND} by Gujarat Bio Organics", "short_name": BRAND, "start_url": "./index.html", "scope": "./",
+  "display": "standalone", "background_color": "#f7f6f1", "theme_color": "#1d5c2f", "lang": "en",
+  "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, ensure_ascii=False, indent=1))
+
+urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/", "/crops/", "/calculators/", "/faq/", "/crop-help/", "/review/"] + [f"/{p}/" for p, t, d, i_, f_ in TOOLS if f_] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + ["/kits/"] + [f"/kits/{k['id']}/" for k in KITS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + LANG_URLS + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nDisallow: /cart.html\nDisallow: /tools/*.py\nDisallow: /tools/policies_body.html\nDisallow: /content/\nSitemap: {SITE}/sitemap.xml\n")
