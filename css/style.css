@@ -158,3 +158,4 @@ a.chip{display:inline-block}
 .result .big{font-size:1.2rem}.result .muted{color:var(--muted);font-size:.9rem}
 .vid video{width:100%;border-radius:12px;background:#000}
 .story small{display:block;color:var(--muted)}
+.langs{font-size:.88rem;color:var(--muted);margin:6px 0 0}.langs a{color:var(--green);font-weight:600}

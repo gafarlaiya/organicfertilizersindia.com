@@ -86,9 +86,9 @@ def track_head():
                 f"fbq('init','{e(px)}');fbq('track','PageView');</script>\n")
     return out
 
-def page(title, desc, body, base, canonical, extra_head="", pid=""):
+def page(title, desc, body, base, canonical, extra_head="", pid="", lang="en"):
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -243,6 +243,30 @@ for slug, name, f, intro in CATS:
                body, base, f"/category/{slug}/", ld))
 
 
+# ---------- translations ----------
+_I18N = json.load(open(os.path.join(ROOT, "data", "i18n.json"), encoding="utf-8")).get("langs", {}) if os.path.exists(os.path.join(ROOT, "data", "i18n.json")) else {}
+ALT = {}   # english path -> {lang: path}
+for _lg, _L in _I18N.items():
+    for _cid in _L.get("crops", {}):
+        if os.path.exists(os.path.join(ROOT, "content", _lg, "crops", f"{_cid}.html")):
+            ALT.setdefault(f"/crops/{_cid}/", {})[_lg] = f"/{_lg}/crops/{_cid}/"
+    for _sl in _L.get("guides", {}):
+        if os.path.exists(os.path.join(ROOT, "content", _lg, "guides", f"{_sl}.html")):
+            ALT.setdefault(f"/guides/{_sl}/", {})[_lg] = f"/{_lg}/guides/{_sl}/"
+def hreflang(en_path):
+    m = ALT.get(en_path)
+    if not m: return ""
+    out = f'<link rel="alternate" hreflang="en" href="{SITE}{en_path}">\n'
+    out += "".join(f'<link rel="alternate" hreflang="{lg}" href="{SITE}{p}">\n' for lg, p in m.items())
+    return out + f'<link rel="alternate" hreflang="x-default" href="{SITE}{en_path}">\n'
+def lang_switch(en_path, base, current="en"):
+    m = ALT.get(en_path)
+    if not m: return ""
+    names = {"en": "English", **{lg: _I18N[lg]["label"] for lg in m}}
+    paths = {"en": en_path, **m}
+    links = " · ".join(f'<b>{names[lg]}</b>' if lg == current else f'<a href="{base}{paths[lg].lstrip("/")}">{names[lg]}</a>' for lg in paths)
+    return f'<p class="langs">{links}</p>'
+
 # ---------- crop pillar + guides ----------
 CROPS = {c["id"]: (c["name"], c["title"], c["desc"]) for c in _load("crops.json", "crops")}
 def guide_links(crop, stage, base):
@@ -255,12 +279,13 @@ for crop, (cname, ctitle, cdesc) in CROPS.items():
     body = _re.sub(r"\{\{links:([a-z-]+)\}\}", lambda m: guide_links(crop, m.group(1), base), body)
     html_ = f"""
 <section><div class="container article">
-  <nav class="crumbs"><a href="{base}index.html">Home</a> › Crop guides › {e(cname)}</nav>
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › <a href="{base}crops/">Crop guides</a> › {e(cname)}</nav>
+  {lang_switch(f"/crops/{crop}/", base)}
   <h1>{e(ctitle)}</h1>
   {body}
 </div></section>"""
     write(f"crops/{crop}/index.html", page(f"{ctitle} | {BRAND}", cdesc, html_, base, f"/crops/{crop}/",
-          jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": ctitle, "description": cdesc,
+          hreflang(f"/crops/{crop}/") + jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": ctitle, "description": cdesc,
                   "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"{SITE}/guides/{g['slug']}/"} for g in GUIDES if g["crop"] == crop]})))
 
 # crop guides index
@@ -279,6 +304,7 @@ for g in GUIDES:
     html_ = f"""
 <section><div class="container article">
   <nav class="crumbs"><a href="{base}index.html">Home</a> › <a href="{base}crops/{g['crop']}/">{e(cname)}</a> › {e(g['title'])}</nav>
+  {lang_switch(f"/guides/{g['slug']}/", base)}
   <h1>{e(g['title'])}</h1>
   <p class="byline">Kisan Haat crop team, Gujarat Bio Organics · {e(g['date'])}</p>
   {body}
@@ -289,7 +315,51 @@ for g in GUIDES:
 </div></section>"""
     ld = jsonld({"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
                  "datePublished": g["date"], "author": ORG, "publisher": ORG, "mainEntityOfPage": f"{SITE}/guides/{g['slug']}/"})
-    write(f"guides/{g['slug']}/index.html", page(f"{g['title']} | {BRAND}", g["desc"], html_, base, f"/guides/{g['slug']}/", ld))
+    write(f"guides/{g['slug']}/index.html", page(f"{g['title']} | {BRAND}", g["desc"], html_, base, f"/guides/{g['slug']}/", hreflang(f"/guides/{g['slug']}/") + ld))
+
+# ---------- translated crop pillars and guides ----------
+LANG_URLS = []
+for lg, L in _I18N.items():
+    base = "../../../"
+    def tlinks(crop, stage, base=base, lg=lg, L=L):
+        return "".join(f'<li><a href="{base}{lg}/guides/{g["slug"]}/">{e(L["guides"][g["slug"]]["title"])}</a><span>{e(L["guides"][g["slug"]]["desc"])}</span></li>'
+                       for g in GUIDES if g["crop"] == crop and g["stage"] == stage and f"/guides/{g['slug']}/" in ALT and lg in ALT[f"/guides/{g['slug']}/"])
+    for crop, C in L.get("crops", {}).items():
+        if lg not in ALT.get(f"/crops/{crop}/", {}): continue
+        body = content(f"{lg}/crops/{crop}.html", base)
+        body = _re.sub(r"\{\{links:([a-z-]+)\}\}", lambda m: tlinks(crop, m.group(1)), body)
+        html_ = f"""
+<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">{e(L['home'])}</a> › <a href="{base}crops/">{e(L['crop_guides'])}</a> › {e(C['name'])}</nav>
+  {lang_switch(f"/crops/{crop}/", base, lg)}
+  <h1>{e(C['title'])}</h1>
+  {body}
+</div></section>"""
+        write(f"{lg}/crops/{crop}/index.html", page(f"{C['title']} | {BRAND}", C["desc"], html_, base, f"/{lg}/crops/{crop}/",
+              hreflang(f"/crops/{crop}/") + jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": C["title"], "inLanguage": lg}), lang=lg))
+        LANG_URLS.append(f"/{lg}/crops/{crop}/")
+    for g in GUIDES:
+        T = L.get("guides", {}).get(g["slug"])
+        if not T or lg not in ALT.get(f"/guides/{g['slug']}/", {}): continue
+        C = L["crops"].get(g["crop"], {"name": CROPS[g["crop"]][0]})
+        sibs = [x for x in GUIDES if x["crop"] == g["crop"] and x is not g and x["slug"] in L["guides"] and lg in ALT.get(f"/guides/{x['slug']}/", {})]
+        body = content(f"{lg}/guides/{g['slug']}.html", base)
+        html_ = f"""
+<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">{e(L['home'])}</a> › <a href="{base}{lg}/crops/{g['crop']}/">{e(C['name'])}</a> › {e(T['title'])}</nav>
+  {lang_switch(f"/guides/{g['slug']}/", base, lg)}
+  <h1>{e(T['title'])}</h1>
+  <p class="byline">{e(L['byline'])} · {e(g['date'])}</p>
+  {body}
+  <div class="ask"><b>{e(L['ask_title'])}</b><p>{e(L['ask_text'])}</p>
+  <a class="btn btn-wa" href="https://wa.me/{WA}?text={e('Namaste 🙏 ' + T['title'])}">{e(L['ask_btn'])}</a></div>
+  <h2>{e(L['more'])}</h2>
+  <ul class="guide-links">{''.join(f'<li><a href="{base}{lg}/guides/{x["slug"]}/">{e(L["guides"][x["slug"]]["title"])}</a></li>' for x in sibs)}</ul>
+</div></section>"""
+        ld = jsonld({"@context": "https://schema.org", "@type": "Article", "headline": T["title"], "description": T["desc"], "inLanguage": lg,
+                     "datePublished": g["date"], "author": ORG, "publisher": ORG, "mainEntityOfPage": f"{SITE}/{lg}/guides/{g['slug']}/"})
+        write(f"{lg}/guides/{g['slug']}/index.html", page(f"{T['title']} | {BRAND}", T["desc"], html_, base, f"/{lg}/guides/{g['slug']}/", hreflang(f"/guides/{g['slug']}/") + ld, lang=lg))
+        LANG_URLS.append(f"/{lg}/guides/{g['slug']}/")
 
 # ---------- about ----------
 base = "../"
@@ -453,7 +523,7 @@ write("product.html", """<!doctype html><meta charset="utf-8"><title>Redirecting
 <p><a href="products.html">All products</a></p>""")
 
 # ---------- sitemap + robots ----------
-urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/", "/crops/"] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/kits/{k['id']}/" for k in COMBOS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
+urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/", "/crops/"] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/kits/{k['id']}/" for k in COMBOS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + LANG_URLS + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nDisallow: /cart.html\nDisallow: /tools/*.py\nDisallow: /tools/policies_body.html\nDisallow: /content/\nSitemap: {SITE}/sitemap.xml\n")
