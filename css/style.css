@@ -198,3 +198,10 @@ a.chip{display:inline-block}
 .cal-when{font-size:.85rem;color:var(--muted);font-weight:600}
 .order-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:10px 0}
 .calc textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.ftitle{margin:2px 0 0;font-weight:700;color:var(--leaf);font-size:.9rem}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:1px 8px;font-size:.72rem;font-weight:700}
+.shopbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.pfaq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.pfaq summary{font-weight:700;cursor:pointer}
+.cmp td,.cmp th{vertical-align:top}
+.pactions{flex-wrap:wrap}

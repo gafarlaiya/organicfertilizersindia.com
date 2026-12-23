@@ -71,7 +71,7 @@ async function renderCatalog(targetId, limit) {
   const el = document.getElementById(targetId);
   if (!el) return;
   const db = await loadDB();
-  let list = db.products;
+  let list = db.products.filter(p => !p.sale_hold);
   if (limit) list = list.slice(0, limit);
   el.innerHTML = list.map(productCard).join("");
   updateCartCount();

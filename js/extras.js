@@ -45,6 +45,19 @@
     const b = document.createElement("button");
     b.type = "button"; b.className = "btn btn-ghost save-btn"; b.onclick = () => khToggleSave(b);
     box.appendChild(b); paintSave(b);
+    // ask an agronomist, with the item filled in
+    const ask = document.createElement("a");
+    ask.className = "btn btn-ghost ask-btn"; ask.target = "_blank"; ask.rel = "noopener";
+    ask.href = `https://wa.me/${WA}?text=` + encodeURIComponent(`Namaste 🙏 I have a question about ${item.name}.\nMy crop: \nStage: \nAcres: \nVillage and district: `);
+    ask.textContent = "Ask an agronomist";
+    box.appendChild(ask);
+    // share with another farmer
+    const can = document.querySelector('link[rel="canonical"]'), url = can ? can.href : location.href;
+    const sh = document.createElement("a");
+    sh.className = "btn btn-ghost share-btn"; sh.target = "_blank"; sh.rel = "noopener";
+    sh.href = "https://wa.me/?text=" + encodeURIComponent(`${item.name} from Kisan Haat, factory-direct from Gujarat Bio Organics: ${url}`);
+    sh.textContent = "Share with a farmer";
+    box.appendChild(sh);
   }
 
   /* ---------- past orders: saved when a farmer sends an order on WhatsApp ---------- */

@@ -30,7 +30,37 @@ def content(rel, base):
     return t.replace("{{base}}", base)
 
 # Farmer store shows only products marked good for farmers; formulator grades stay on the B2B site.
-PRODUCTS = [p for p in DATA["products"] if p.get("d2c_fit") != "Formulator / B2B only"]
+PRODUCTS = [p for p in DATA["products"] if p.get("d2c_fit") != "Formulator / B2B only" and not p.get("sale_hold")]
+
+# farmer-facing headline and the problems each product helps with (from its own benefit list)
+def farmer_info(p):
+    i, c = p["id"], p.get("cat_label", "")
+    if "humic" in i and "seaweed" not in i and "amino" not in i or i.startswith("humate"):
+        return "Soil and root builder", ["tired-soil", "weak-roots", "transplant-shock"]
+    if i.startswith(("ascophyllum", "kappaphycus", "sargassum", "spirulina")):
+        return "Stress, flowering and fruit support", ["stress", "flower-drop", "small-fruit", "weak-roots"]
+    if "seaweed" in i or "algal" in i or "vitamins" in i:
+        return "Soil and stress support in one pass", ["tired-soil", "stress", "slow-growth"]
+    if i.startswith(("protein", "amino")):
+        return "Recovery and fresh growth support", ["stress", "transplant-shock", "slow-growth", "flower-drop"]
+    if i.startswith("adhatoda"):
+        return "Plant-based foliar input", ["slow-growth"]
+    if i.startswith(("azotobacter", "azospirillum", "acetobacter", "rhizobium")):
+        return "Nitrogen-fixing soil bacteria", ["slow-growth", "tired-soil"]
+    if i.startswith("phosphate"):
+        return "Phosphorus-releasing soil microbes", ["tired-soil", "weak-roots"]
+    if i.startswith("potash"):
+        return "Potash-releasing soil bacteria", ["tired-soil", "small-fruit"]
+    if i.startswith("zinc"):
+        return "Zinc-releasing soil bacteria", ["tired-soil", "yellow-leaves"]
+    if "consortia" in i:
+        return "NPK soil bacteria mix", ["tired-soil", "slow-growth"]
+    if i.startswith("mycorrhiz"):
+        return "Root partner fungi for phosphorus and water", ["weak-roots", "tired-soil", "stress"]
+    return p.get("short", ""), []
+for _p in PRODUCTS:
+    _p["farmer_title"], _p["problems"] = farmer_info(_p)
+
 
 CATS = [
     ("humic-fulvic-acid", "Humic and fulvic acid",
@@ -112,7 +142,7 @@ def page(title, desc, body, base, canonical, extra_head="", pid="", lang="en"):
   <div class="nav">
     <a href="{base}index.html" class="brand">{e(BRAND)}<small>by Gujarat Bio Organics Pvt. Ltd.</small></a>
     <nav class="nav-links">
-      <a href="{base}products.html">Shop</a>
+      <a href="{base}shop/">Shop</a>
       <a href="{base}kits/">Kits</a>
       <a href="{base}crops/">Crop guides</a>
       <a href="{base}calculators/">Calculators</a>
@@ -145,6 +175,10 @@ def page(title, desc, body, base, canonical, extra_head="", pid="", lang="en"):
         <a href="{base}crop-help/">Crop photo help</a>
         <a href="{base}calculators/crop-calendar/">Crop stage calendar</a>
         <a href="{base}my-list/">My list</a>
+        <a href="{base}problems/">Shop by problem</a>
+        <a href="{base}calculators/season-plan/">Season plan</a>
+        <a href="{base}compare/">Compare products</a>
+        <a href="{base}bulk-quote/">Large farm quote</a>
         <a href="https://b2b.gujaratbio.com">Bulk, dealer and export</a>
       </div>
     </div>
@@ -180,6 +214,7 @@ def card(p, base):
       <a href="{base}product/{p['id']}/"><div class="thumb">{img}</div></a>
       <div class="body">
         <span class="tag">{e(cname or '')} · {e(p['form'])}</span>
+        <p class="ftitle">{e(p.get('farmer_title', ''))}</p>
         <h3><a href="{base}product/{p['id']}/">{e(p['name'])}</a></h3>
         <div class="from" data-from="{p['id']}">{price_from(p)}</div>
         <a class="btn btn-green" href="{base}product/{p['id']}/">View and buy</a>
@@ -221,6 +256,16 @@ def jsonld(obj):
 
 ORG = {"@type": "Organization", "name": "Gujarat Bio Organics Pvt. Ltd.", "url": "https://gujaratbio.com"}
 
+def prod_faq(p):
+    crops = ", ".join(p.get("crops", [])) or "most crops"
+    return [
+        (f"What is {p['name']} used for?", "It is used for " + "; ".join(b[0].lower() + b[1:] for b in p.get("benefits", [])[:3]) + "."),
+        (f"Which crops can I use {p['name']} on?", f"Farmers use it on {crops}. Send your crop on WhatsApp if you are not sure."),
+        ("How much should I use?", "Use the dose printed on the label for your crop and stage. Our team can work out the quantity for your acres on WhatsApp."),
+        ("Can I mix it with other sprays?", p.get("mixing") or "Do a small jar test first, and ask us on WhatsApp before mixing with other products."),
+        ("Will it cure pests or diseases?", "No. It supports crop nutrition and growth as its label states. It is not a pesticide or fungicide."),
+    ]
+
 # ---------- product pages ----------
 for p in PRODUCTS:
     base = "../../"
@@ -240,6 +285,7 @@ for p in PRODUCTS:
     <div class="pimg">{img}</div>
     <div class="pinfo">
       <span class="tag">{e(cname)} · {e(p['form'])}</span>
+      <p class="ftitle">{e(p.get('farmer_title', ''))}</p>
       <h1>{e(p['name'])}</h1>
       <p>{e(p.get('desc',''))}</p>
       <div id="buybox"><p class="note">Loading prices…</p></div>
@@ -251,8 +297,10 @@ for p in PRODUCTS:
       <div class="crops">{''.join(f'<span>{e(c)}</span>' for c in p.get('crops', []))}</div>
       {specs}
       <div class="note">Results vary by farm, soil and season. Always follow label directions.</div>
+      <p style="margin-top:10px"><a href="{base}compare/?ids={p['id']}" style="color:var(--green);font-weight:700">Compare with similar products →</a></p>
     </div>
   </div>
+  <section class="pfaq"><h2 class="h2">Questions farmers ask</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in prod_faq(p))}</section>
   {kits_with(p['id'], base)}
   {('<h2 class="sec-title" style="margin-top:20px">More in ' + e(cname) + '</h2><div class="grid">' + ''.join(card(q, base) for q in related) + '</div>') if related else ''}
 </div>"""
@@ -265,6 +313,8 @@ for p in PRODUCTS:
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": cname, "item": f"{SITE}/category/{slug}/"},
         {"@type": "ListItem", "position": 3, "name": p["name"]}]})
+    ld += jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in prod_faq(p)]})
     desc = f"Buy {p['name']} factory-direct from Gujarat Bio Organics. {p.get('short','')}. Pan-India delivery, order on WhatsApp."
     write(f"product/{p['id']}/index.html",
           page(f"{p['name']} | Buy online | {BRAND}", desc, body, base, f"/product/{p['id']}/", ld, p["id"]))
@@ -513,7 +563,8 @@ def calc_page(path, title, desc, intro, form, depth=2):
   <div class="calc">{form}</div>
   <p style="margin-top:16px"><a href="{base}calculators/" style="color:var(--green);font-weight:700">← All calculators</a></p>
 </div></section>"""
-    xh = f'<script defer src="{base}js/calendar.js"></script>\n' if path.endswith("crop-calendar") else ""
+    xh = (f'<script defer src="{base}js/calendar.js"></script>\n' if path.endswith(("crop-calendar", "season-plan")) else
+          f'<script defer src="{base}js/weather.js"></script>\n' if path.endswith("spray-weather") else "")
     write(f"{path}/index.html", page(f"{title} | {BRAND}", desc, body, base, f"/{path}/",
           xh + jsonld({"@context": "https://schema.org", "@type": "WebApplication", "name": title, "applicationCategory": "UtilityApplication", "operatingSystem": "Any",
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}})))
@@ -527,6 +578,16 @@ TOOLS = [
   "Pick your crop and the date you sowed, planted or last pruned. You will see each stage with its usual dates and the kits made for it. Dates are typical and move with variety, region and weather.",
   '<label>Crop<select id="cal-crop"></select></label><label><span id="cal-start">Sowing, planting or pruning date</span><input id="cal-date" type="date"></label>'
   '</div><div id="calendar" class="calendar" style="margin-top:16px"><p>Loading…</p>'),
+ ("calculators/season-plan", "Season plan", "Plan one kit for each stage of your crop, with dates, and book the whole season on WhatsApp.",
+  "Pick your crop, acres and the date you sow, plant or prune. You will see one kit for each stage with its usual dates, and you can book the season on WhatsApp. Our team confirms the kits for your acres.",
+  '<label>Crop<select id="sp-crop"></select></label><label>Acres<input id="sp-acres" type="number" inputmode="decimal" step="any" value="1"></label>'
+  '<label><span id="sp-start">Sowing, planting or pruning date</span><input id="sp-date" type="date"></label>'
+  '</div><div id="season" style="margin-top:16px"><p>Loading…</p>'),
+ ("calculators/spray-weather", "Spray-day weather check", "Rain and wind for your village over the next 3 days, with the good hours to spray.",
+  "Type your village or nearest town. You will see the hours over the next 3 days with no rain, low wind and no extreme heat, which are the better hours to spray.",
+  '<label>Village or town<input id="sw-place" placeholder="for example Mahuva"></label>'
+  '<button class="btn btn-green" type="button" onclick="khSprayWeather()">Check weather</button>'
+  '</div><div id="sw-out" style="margin-top:16px">'),
  ("dose-calculator", "Dose and pack calculator", "Work out how much product you need for your pump or acres, and which packs to buy.", "", ""),
  ("calculators/spray-tank", "Spray tank mix calculator", "How much product to add per tank, how many tanks for your acres and the total product needed.",
   "Enter the label dose and your tank size. Add your spray water per acre to see the tanks and total product for your field.",
@@ -721,6 +782,104 @@ write("product.html", """<!doctype html><meta charset="utf-8"><title>Redirecting
 
 # ---------- sitemap + robots ----------
 
+# ---------- shop by crop, stage and problem ----------
+import re as _re2, sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "tools"))
+from problems import PROBLEMS
+STAGES = [("sowing", "Sowing, nursery and planting", r"basal|sowing|seed|sett|nursery|transplant|planting|establish|young"),
+          ("growth", "Early growth", r"vegetative|tiller|flush|growth|vigour"),
+          ("flowering", "Flowering", r"flower|squaring|panicle|fruit.set|pod.set"),
+          ("fruit", "Fruit, grain and pod filling", r"fruit|fill|bulk|bulb|boll|cob|tuber|size|quality|pod|maturity|picking|rhizome"),
+          ("after-harvest", "After harvest", r"post-harvest|recovery|ratoon"),
+          ("soil", "Soil and whole season", r"soil|root zone|basin|annual|estate|full season|season|programme"),
+          ("stress", "Stress recovery", r"stress|cold|rain|heat|drought")]
+def _kit_stages(k):
+    t = (k["stage"] + " " + k["name"]).lower()
+    return [sid for sid, _, rx in STAGES if _re2.search(rx, t)]
+def _kit_probs(k):
+    t = (k["need"] + " " + k["stage"] + " " + k["name"]).lower()
+    return [pid for pid, *_r, krx, _g in PROBLEMS if _re2.search(krx, t)]
+def _min_pack(p):
+    ps = [(_pv(v)[0], _pv(v)[1], pk) for pk, v in p["packs"].items() if _pv(v)[0] is not None]
+    return min(ps) if ps else (None, None, None)
+_cat = {"crops": [{"id": c, "name": v[0]} for c, v in sorted(CROPS.items(), key=lambda x: x[1][0])],
+        "stages": [{"id": a, "name": b} for a, b, _ in STAGES],
+        "problems": [{"id": x[0], "name": x[1]} for x in PROBLEMS],
+        "kits": [dict(id=k["id"], sku=k["sku"], name=k["name"], crop=k["crop"], crop_label=k["crop_label"], stage=k["stage"], need=k["need"],
+                      price=k["price"], mrp=k.get("mrp"), hero=k["hero"], stages=_kit_stages(k), problems=_kit_probs(k)) for k in KITS],
+        "products": []}
+for p in PRODUCTS:
+    pr, mrp, pk = _min_pack(p)
+    _cat["products"].append(dict(id=p["id"], name=p["name"], farmer_title=p["farmer_title"], problems=p["problems"], cat_label=p.get("cat_label", ""),
+        form=p["form"], benefits=p.get("benefits", []), crops=p.get("crops", []), packs=list(p["packs"]), price=pr, mrp=mrp, pack=pk,
+        kits=sum(1 for k in KITS if any(c["product"] == p["id"] for c in k["components"]))))
+write("data/catalog.json", json.dumps(_cat, ensure_ascii=False))
+
+def _sel(id_, label):
+    return f'<label>{label}<select id="{id_}"></select></label>'
+base = "../"
+_probtiles = "".join(f'<li><a href="{base}problems/{x[0]}/">{e(x[1])}</a><span>{e(x[2])}</span></li>' for x in PROBLEMS)
+write("shop/index.html", page(f"Shop by crop, stage and problem | {BRAND}", "Find kits and products by your crop, its stage and the problem you see. Best sellers first, with prices.",
+  f"""<section><div class="container">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › Shop</nav>
+  <h1 class="sec-title">Shop by crop, stage and problem</h1>
+  <p class="sec-sub">Pick your crop, then its stage or the problem you see. Kits for your crop come first.</p>
+  <div class="calc shopbar">{_sel("f-crop","Crop")}{_sel("f-stage","Stage")}{_sel("f-prob","Problem")}
+    <label>Show<select id="f-type"><option value="">Kits and products</option><option value="kit">Kits only</option><option value="product">Products only</option></select></label>
+    <label>Price up to (₹)<input id="f-max" type="number" inputmode="numeric" placeholder="any"></label>
+    <label>Sort<select id="f-sort"><option value="best">Best sellers first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name</option></select></label></div>
+  <p class="muted" id="shop-count"></p>
+  <div class="grid" id="shop-out"><p>Loading…</p></div>
+  <h2 class="sec-title" style="margin-top:30px">Shop by problem</h2><ul class="guide-links">{_probtiles}</ul>
+</div></section>""", base, "/shop/", '<script defer src="../js/shop.js"></script>\n'))
+
+# problem pages
+write("problems/index.html", page(f"Shop by problem | {BRAND}", "Start from what you see in your field: weak roots, yellow leaves, flower drop, small fruit, stress and more.",
+  f'<section><div class="container article"><nav class="crumbs"><a href="{base}index.html">Home</a> › Shop by problem</nav><h1>What do you see in your field?</h1><p class="lead">Pick the problem. You will see common causes, what to check, our guides and the kits made for that stage.</p><ul class="guide-links">{_probtiles}</ul></div></section>',
+  base, "/problems/"))
+for pid, name, intro, causes, checks, krx, grx in PROBLEMS:
+    base = "../../"
+    ks = sorted([k for k in KITS if pid in _kit_probs(k)], key=lambda k: (not k["hero"], k["price"]))[:8]
+    ps = [p for p in PRODUCTS if pid in p["problems"]][:6]
+    gs = [g for g in GUIDES if _re2.search(grx, g["title"].lower())][:8]
+    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+    body = f"""<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › <a href="{base}problems/">Shop by problem</a> › {e(name)}</nav>
+  <h1>{e(name)}</h1><p class="lead">{e(intro)}</p>
+  <h2>Common causes</h2><ul class="benefits">{li(causes)}</ul>
+  <h2>What to check first</h2><ul class="benefits">{li(checks)}</ul>
+  <div class="ask"><b>Not sure what it is?</b><p>Send a few photos and our crop team will look.</p><a class="btn btn-wa" href="{base}crop-help/">Send crop photos</a></div>
+  {('<h2>Guides</h2><ul class="guide-links">' + ''.join(f'<li><a href="{base}guides/{g["slug"]}/">{e(g["title"])}</a><span>{e(g["desc"])}</span></li>' for g in gs) + '</ul>') if gs else ''}
+  {('<h2>Kits farmers use at this stage</h2><div class="grid">' + ''.join(kit_card(k, base) for k in ks) + '</div><p><a href="' + base + 'shop/?prob=' + pid + '" style="color:var(--green);font-weight:700">See all kits and products for this →</a></p>') if ks else ''}
+  {('<h2>Products</h2><div class="grid">' + ''.join(card(p, base) for p in ps) + '</div>') if ps else ''}
+  <div class="note">Results vary by farm, soil and season. Our products support crop nutrition and soil biology as each label states. They are not pesticides and are not a cure for any pest or disease.</div>
+</div></section>"""
+    write(f"problems/{pid}/index.html", page(f"{name}: causes, checks and kits | {BRAND}", intro, body, base, f"/problems/{pid}/"))
+
+# compare and large farm quote
+base = "../"
+write("compare/index.html", page(f"Compare products | {BRAND}", "Compare up to three products side by side, with uses, packs and price per litre or kilo.",
+  f"""<section><div class="container article"><nav class="crumbs"><a href="{base}index.html">Home</a> › Compare</nav>
+  <h1>Compare products</h1><p class="lead">Pick up to three products to see them side by side.</p>
+  <div class="calc">{_sel("cmp-1","Product 1")}{_sel("cmp-2","Product 2")}{_sel("cmp-3","Product 3")}</div>
+  <div id="cmp-out" style="margin-top:16px"></div></div></section>""", base, "/compare/", '<script defer src="../js/compare.js"></script>\n'))
+write("bulk-quote/index.html", page(f"Large farm quote | {BRAND}", "Farms of 10 acres or more, estates and FPOs: ask for a season quote on WhatsApp.",
+  f"""<section><div class="container article"><nav class="crumbs"><a href="{base}index.html">Home</a> › Large farm quote</nav>
+  <h1>Large farm quote</h1><p class="lead">For farms of 10 acres or more, estates and FPOs. Tell us your crops and acres and our team will send a season quote on WhatsApp.</p>
+  <div class="calc">
+    <label>Your name<input id="bq-name"></label>
+    <label>Farm, estate or FPO name<input id="bq-org"></label>
+    <label>Village and district<input id="bq-place"></label>
+    <label>Crops and acres<textarea id="bq-crops" rows="3" placeholder="for example cotton 40 acres, groundnut 25 acres"></textarea></label>
+    <label>When you need the first delivery<input id="bq-when" placeholder="for example before sowing in June"></label>
+    <button class="btn btn-wa" type="button" onclick="khBulk()">Ask for a quote on WhatsApp</button>
+  </div>
+  <p>Dealers, distributors and export buyers can also visit <a href="https://b2b.gujaratbio.com">our B2B site</a>.</p>
+</div></section>
+<script>function khBulk(){{const v=id=>document.getElementById(id).value.trim();
+const t="Namaste 🙏 Large farm quote\\nName: "+v("bq-name")+"\\nFarm/FPO: "+v("bq-org")+"\\nVillage and district: "+v("bq-place")+"\\nCrops and acres: "+v("bq-crops")+"\\nFirst delivery: "+v("bq-when");
+window.open("https://wa.me/{WA}?text="+encodeURIComponent(t),"_blank");}}</script>""", base, "/bulk-quote/"))
+
 # ---------- Hindi and Gujarati words for menus, buttons, crops and kits (tools/i18n/*.tsv) ----------
 def _tsv(name):
     out = {}
@@ -807,7 +966,7 @@ write("manifest.webmanifest", json.dumps({"name": f"{BRAND} by Gujarat Bio Organ
   "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, ensure_ascii=False, indent=1))
 
-urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/", "/crops/", "/calculators/", "/faq/", "/crop-help/", "/review/"] + [f"/{p}/" for p, t, d, i_, f_ in TOOLS if f_] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + ["/kits/"] + [f"/kits/{k['id']}/" for k in KITS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + LANG_URLS + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
+urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/", "/crops/", "/calculators/", "/faq/", "/crop-help/", "/review/", "/shop/", "/problems/", "/compare/", "/bulk-quote/"] + [f"/problems/{x[0]}/" for x in PROBLEMS] + [f"/{p}/" for p, t, d, i_, f_ in TOOLS if f_] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + ["/kits/"] + [f"/kits/{k['id']}/" for k in KITS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + LANG_URLS + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nDisallow: /cart.html\nDisallow: /tools/*.py\nDisallow: /tools/policies_body.html\nDisallow: /content/\nSitemap: {SITE}/sitemap.xml\n")

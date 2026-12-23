@@ -115,5 +115,42 @@
     }
     sel.onchange = draw; date.onchange = draw; draw();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  /* ---------- season plan: one kit per stage, booked on WhatsApp ---------- */
+  async function plan() {
+    const box = document.getElementById("season"); if (!box) return;
+    B = document.body.dataset.base || "";
+    const [cd, kd] = await Promise.all([fetch(B + "data/crops.json").then(r => r.json()), fetch(B + "data/kits.json").then(r => r.json())]);
+    const crops = cd.crops.filter(c => CROP[c.id]).sort((a, b) => a.name.localeCompare(b.name));
+    const kits = kd.kits.filter(k => !k.single);
+    const sel = document.getElementById("sp-crop"), date = document.getElementById("sp-date"), ac = document.getElementById("sp-acres"), lab = document.getElementById("sp-start");
+    sel.innerHTML = crops.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+    const want = new URLSearchParams(location.search).get("crop"); if (want && CROP[want]) sel.value = want;
+    date.value = new Date().toISOString().slice(0, 10);
+    const kitLink = k => (window.KH_KIT_URL ? window.KH_KIT_URL(k.id) : `${B}kits/${k.id}/`);
+    let rows = [];
+    function draw() {
+      const g = G[CROP[sel.value]], cname = sel.options[sel.selectedIndex].text; lab.textContent = g.start;
+      const d0 = new Date(date.value + "T00:00:00"); if (isNaN(d0)) return;
+      const mine = kits.filter(k => k.crop === sel.value), used = new Set();
+      rows = g.st.map(([name, a, b, re]) => {
+        const k = mine.find(k => re.test(k.stage) && !used.has(k.id)); if (k) used.add(k.id);
+        return { name, from: new Date(d0.getTime() + a * 864e5), to: new Date(d0.getTime() + b * 864e5), k };
+      });
+      const total = rows.reduce((s, r) => s + (r.k ? r.k.price : 0), 0);
+      box.innerHTML = `<table class="cart-table"><tr><th>When</th><th>Stage</th><th>Kit</th><th>Price</th></tr>` +
+        rows.map(r => `<tr><td>${fmt(r.from)} – ${fmt(r.to)}</td><td>${esc(r.name)}</td><td>${r.k ? `<a href="${kitLink(r.k)}">${esc(r.k.name)}</a>` : "Ask our team"}</td><td>${r.k ? money(r.k.price) : "–"}</td></tr>`).join("") +
+        `</table><p class="cart-total">One kit per stage: ${money(total)}</p>
+        <p class="note">Our team confirms how many kits your ${esc(ac.value || "?")} acres need, because coverage depends on your crop and the label dose. We send each kit before its stage.</p>
+        <button class="btn btn-wa" type="button" id="sp-book">Book this plan on WhatsApp</button>`;
+      document.getElementById("sp-book").onclick = () => {
+        const t = `Namaste 🙏 I want a season plan\nCrop: ${cname}\nAcres: ${ac.value || "?"}\n${g.start}: ${date.value}\n` +
+          rows.map(r => `• ${fmt(r.from)} – ${fmt(r.to)}: ${r.name}${r.k ? " → " + r.k.name + " (" + r.k.sku + ")" : ""}`).join("\n") +
+          `\n\nPlease confirm kits for my acres and the delivery dates. My village/district: `;
+        window.open("https://wa.me/919978791167?text=" + encodeURIComponent(t), "_blank");
+      };
+    }
+    sel.onchange = draw; date.onchange = draw; ac.oninput = draw; draw();
+  }
+  function boot() { init(); plan(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

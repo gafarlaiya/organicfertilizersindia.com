@@ -97,7 +97,7 @@
 
   window.addEventListener("DOMContentLoaded", async () => {
     const db = await loadDB();
-    products = db.products.filter(p => p.d2c_fit !== "Formulator / B2B only");
+    products = db.products.filter(p => p.d2c_fit !== "Formulator / B2B only" && !p.sale_hold);
     document.querySelectorAll(".calc .tabs .chip").forEach(b => b.onclick = () => setMode(b.dataset.mode));
     document.querySelectorAll(".calc input, .calc select").forEach(el => el.addEventListener("input", calc));
     $("c-product").addEventListener("change", () => { unitLabels(); calc(); });
