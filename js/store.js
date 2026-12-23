@@ -98,13 +98,13 @@ async function renderProduct() {
   if (!p) { box.innerHTML = ""; return; }
   CURRENT.p = p;
   const packs = Object.keys(p.packs);
-  CURRENT.pack = packs[0];
+  CURRENT.pack = packs.find(k => packVal(p.packs[k]).price !== null) || packs[0];
   CURRENT.qty = 1;
   box.innerHTML = `
       <div class="price" id="price"></div>
       <div><b>Select pack:</b></div>
       <div class="packs" id="packs">
-        ${packs.map((s, i) => `<button class="pack${i === 0 ? " active" : ""}" onclick="pickPack(this,'${s}')">${s}</button>`).join("")}
+        ${packs.map((s, i) => `<button class="pack${s === CURRENT.pack ? " active" : ""}" onclick="pickPack(this,'${s}')">${s}</button>`).join("")}
       </div>
       <div class="qty">
         <b>Qty:</b>
@@ -134,6 +134,28 @@ async function addItems(list) {
   });
   cartSet(c);
   track("add_to_cart", { items: list.map(i => ({ item_id: i.id, item_variant: i.pack, quantity: i.qty })) });
+  location.href = BASE + "cart.html";
+}
+
+/* kits from data/kits.json */
+let KITS = null;
+async function loadKits() {
+  if (KITS) return KITS;
+  const res = await fetch(BASE + "data/kits.json");
+  KITS = (await res.json()).kits;
+  return KITS;
+}
+async function addKit(id, qty) {
+  const ks = await loadKits();
+  const k = ks.find(x => x.id === id);
+  if (!k) return;
+  const c = cartGet();
+  const key = "kit|" + id;
+  const found = c.find(i => i.key === key);
+  if (found) found.qty += (qty || 1);
+  else c.push({ key, id: "kit:" + k.sku, name: k.name, pack: k.pack, price: k.price, qty: qty || 1 });
+  cartSet(c);
+  track("add_to_cart", { items: [{ item_id: k.sku, item_name: k.name, price: k.price, quantity: qty || 1 }] });
   location.href = BASE + "cart.html";
 }
 

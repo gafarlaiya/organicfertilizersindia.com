@@ -21,9 +21,10 @@
     <a href="index.html" class="brand">Kisan Haat<small>by Gujarat Bio Organics Pvt. Ltd.</small></a>
     <nav class="nav-links">
       <a href="products.html">Shop</a>
+      <a href="kits/">Kits</a>
       <a href="crops/">Crop guides</a>
-      <a href="dose-calculator/">Dose calculator</a>
-      <a href="about/">About</a>
+      <a href="calculators/">Calculators</a>
+      <a href="search/" aria-label="Search">Search</a>
       <a href="cart.html" class="cart-btn">Cart <span class="cart-count">0</span></a>
     </nav>
   </div>
@@ -32,13 +33,14 @@
 <section class="hero">
   <div class="container">
     <h1>Farm inputs straight from the factory to your farm</h1>
-    <p>42 biostimulants and biofertilisers made in our own Gujarat plant since 2006: humic acid, seaweed extract, amino acids, biofertilisers and more. No dealer margin. Delivered anywhere in India.</p>
+    <p>43 biostimulants and biofertilisers made in our own Gujarat plant since 2006: humic acid, seaweed extract, amino acids, biofertilisers and more. No dealer margin. Delivered anywhere in India.</p>
     <div class="badges">
       <span>Manufacturer, not trader</span>
       <span>250 ml to 25 kg packs</span>
       <span>Order on WhatsApp</span>
     </div>
-    <a href="products.html" class="btn btn-accent">Shop all products</a>
+    <a href="calculators/kit-finder/" class="btn btn-accent">Find the kit for my crop</a>
+    <a href="products.html" class="btn btn-outline">Shop all products</a>
     <a href="https://wa.me/919978791167?text=Namaste%20%F0%9F%99%8F%20I%20want%20to%20know%20about%20your%20products" class="btn btn-outline">Ask on WhatsApp</a>
   </div>
 </section>
@@ -52,11 +54,92 @@
   </div>
 </div>
 
+<section id="kits">
+  <div class="container">
+    <h2 class="sec-title">Best-selling crop kits</h2>
+    <p class="sec-sub">Ready combos for your crop and stage, factory-direct.</p>
+    <div class="grid"><div class="card kit" data-crop="mango">
+      <div class="body">
+        <span class="tag">Mango · Flowering / fruit set</span>
+        <h3><a href="kits/immunity-mango-special-immunity-gold-1l-pair/">Immunity Mango Special + Immunity Gold 1L Pair</a></h3>
+        <p class="kneed">Core 1L pair, free-delivery ladder step</p>
+        <div class="from"><b>₹1,860</b></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('immunity-mango-special-immunity-gold-1l-pair')">Add to cart</button>
+        <a class="btn btn-green" href="kits/immunity-mango-special-immunity-gold-1l-pair/">Details</a></div>
+      </div>
+    </div><div class="card kit" data-crop="mango">
+      <div class="body">
+        <span class="tag">Mango · Flowering</span>
+        <h3><a href="kits/immunity-mango-special-immunity-gold-500ml-pair/">Immunity Mango Special + Immunity Gold 500ml Pair</a></h3>
+        <p class="kneed">Flowering-stage nutrition; gentle on leaves/flowers/fruit per owner note 23 Dec 2026</p>
+        <div class="from"><b>₹1,400</b></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('immunity-mango-special-immunity-gold-500ml-pair')">Add to cart</button>
+        <a class="btn btn-green" href="kits/immunity-mango-special-immunity-gold-500ml-pair/">Details</a></div>
+      </div>
+    </div><div class="card kit" data-crop="mango">
+      <div class="body">
+        <span class="tag">Mango · Crop growth support</span>
+        <h3><a href="kits/mango-premium-biostimulant-kit/">Mango Premium Biostimulant Kit</a></h3>
+        <p class="kneed">Crop growth support</p>
+        <div class="from"><b>₹1,049</b> <s>₹1,249</s> <span class="off">16% off</span></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('mango-premium-biostimulant-kit')">Add to cart</button>
+        <a class="btn btn-green" href="kits/mango-premium-biostimulant-kit/">Details</a></div>
+      </div>
+    </div><div class="card kit" data-crop="banana">
+      <div class="body">
+        <span class="tag">Banana · Pre-flowering</span>
+        <h3><a href="kits/banana-pre-flowering-nutrition/">Banana Pre-Flowering Nutrition</a></h3>
+        <p class="kneed">Poor canopy readiness before flowering</p>
+        <div class="from"><b>₹1,149</b> <s>₹1,649</s> <span class="off">30% off</span></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('banana-pre-flowering-nutrition')">Add to cart</button>
+        <a class="btn btn-green" href="kits/banana-pre-flowering-nutrition/">Details</a></div>
+      </div>
+    </div><div class="card kit" data-crop="banana">
+      <div class="body">
+        <span class="tag">Banana · Fruit development</span>
+        <h3><a href="kits/banana-fruit-size-quality/">Banana Fruit Size &amp; Quality</a></h3>
+        <p class="kneed">Small/uneven fruit, quality for market</p>
+        <div class="from"><b>₹1,349</b> <s>₹1,949</s> <span class="off">31% off</span></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('banana-fruit-size-quality')">Add to cart</button>
+        <a class="btn btn-green" href="kits/banana-fruit-size-quality/">Details</a></div>
+      </div>
+    </div><div class="card kit" data-crop="potato">
+      <div class="body">
+        <span class="tag">Potato · Tuber development stage</span>
+        <h3><a href="kits/potato-tuber-stage-support/">Potato Tuber Stage Support</a></h3>
+        <p class="kneed">Tuber development stage</p>
+        <div class="from"><b>₹1,049</b> <s>₹1,249</s> <span class="off">16% off</span></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('potato-tuber-stage-support')">Add to cart</button>
+        <a class="btn btn-green" href="kits/potato-tuber-stage-support/">Details</a></div>
+      </div>
+    </div><div class="card kit" data-crop="cotton">
+      <div class="body">
+        <span class="tag">Cotton · Crop growth support</span>
+        <h3><a href="kits/cotton-seaweed-amino-kit/">Cotton Seaweed &amp; Amino Kit</a></h3>
+        <p class="kneed">Crop growth support</p>
+        <div class="from"><b>₹799</b> <s>₹949</s> <span class="off">16% off</span></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('cotton-seaweed-amino-kit')">Add to cart</button>
+        <a class="btn btn-green" href="kits/cotton-seaweed-amino-kit/">Details</a></div>
+      </div>
+    </div><div class="card kit" data-crop="chilli">
+      <div class="body">
+        <span class="tag">Chilli · Pre-flowering / flowering stage</span>
+        <h3><a href="kits/chilli-flowering-stage-nutrition/">Chilli Flowering-stage Nutrition</a></h3>
+        <p class="kneed">Pre-flowering / flowering stage</p>
+        <div class="from"><b>₹1,049</b> <s>₹1,249</s> <span class="off">16% off</span></div>
+        <div class="kbtns"><button class="btn btn-accent" type="button" onclick="addKit('chilli-flowering-stage-nutrition')">Add to cart</button>
+        <a class="btn btn-green" href="kits/chilli-flowering-stage-nutrition/">Details</a></div>
+      </div>
+    </div></div>
+    <p style="text-align:center;margin-top:18px"><a class="btn btn-green" href="kits/">See all 337 kits</a> <a class="btn btn-accent" href="calculators/">Farm calculators</a></p>
+  </div>
+</section>
+
 <section id="categories">
   <div class="container">
     <h2 class="sec-title">Shop by category</h2>
     <p class="sec-sub">Pick the type of input you need.</p>
-    <div class="steps"><a class="step cat-tile" href="category/humic-fulvic-acid/"><b>Humic and fulvic acid</b><p>6 products</p></a><a class="step cat-tile" href="category/seaweed-extract/"><b>Seaweed extract</b><p>9 products</p></a><a class="step cat-tile" href="category/amino-acid-protein-hydrolysate/"><b>Amino acid and protein hydrolysate</b><p>8 products</p></a><a class="step cat-tile" href="category/blended-biostimulants/"><b>Blended biostimulants</b><p>7 products</p></a><a class="step cat-tile" href="category/botanical-extracts/"><b>Botanical extracts</b><p>1 products</p></a><a class="step cat-tile" href="category/biofertilisers/"><b>Biofertilisers</b><p>11 products</p></a></div>
+    <div class="steps"><a class="step cat-tile" href="category/humic-fulvic-acid/"><b>Humic and fulvic acid</b><p>7 products</p></a><a class="step cat-tile" href="category/seaweed-extract/"><b>Seaweed extract</b><p>9 products</p></a><a class="step cat-tile" href="category/amino-acid-protein-hydrolysate/"><b>Amino acid and protein hydrolysate</b><p>8 products</p></a><a class="step cat-tile" href="category/blended-biostimulants/"><b>Blended biostimulants</b><p>7 products</p></a><a class="step cat-tile" href="category/botanical-extracts/"><b>Botanical extracts</b><p>1 products</p></a><a class="step cat-tile" href="category/biofertilisers/"><b>Biofertilisers</b><p>11 products</p></a></div>
   </div>
 </section>
 
@@ -92,7 +175,7 @@
       <div class="body">
         <span class="tag">Humic and fulvic acid · solid</span>
         <h3><a href="product/humic-acid-51-granular/">Humic acid 51% (Granular)</a></h3>
-        <div class="from" data-from="humic-acid-51-granular"><b>Price on WhatsApp</b></div>
+        <div class="from" data-from="humic-acid-51-granular">From <b>₹249</b> <small>(1kg)</small></div>
         <a class="btn btn-green" href="product/humic-acid-51-granular/">View and buy</a>
       </div>
     </div><div class="card" data-cat="biostimulant" data-form="solid">
@@ -108,8 +191,16 @@
       <div class="body">
         <span class="tag">Humic and fulvic acid · liquid</span>
         <h3><a href="product/humic-and-fulvic-acid-25-05-liquid/">Humic and fulvic acid 25.05% (Liquid)</a></h3>
-        <div class="from" data-from="humic-and-fulvic-acid-25-05-liquid"><b>Price on WhatsApp</b></div>
+        <div class="from" data-from="humic-and-fulvic-acid-25-05-liquid">From <b>₹349</b> <small>(1L)</small></div>
         <a class="btn btn-green" href="product/humic-and-fulvic-acid-25-05-liquid/">View and buy</a>
+      </div>
+    </div><div class="card" data-cat="biostimulant" data-form="solid">
+      <a href="product/humic-and-fulvic-acid-76-powder/"><div class="thumb">🌱</div></a>
+      <div class="body">
+        <span class="tag">Humic and fulvic acid · solid</span>
+        <h3><a href="product/humic-and-fulvic-acid-76-powder/">Humic and fulvic acid 76% (Powder)</a></h3>
+        <div class="from" data-from="humic-and-fulvic-acid-76-powder">From <b>₹449</b> <small>(1kg)</small></div>
+        <a class="btn btn-green" href="product/humic-and-fulvic-acid-76-powder/">View and buy</a>
       </div>
     </div><div class="card" data-cat="biostimulant" data-form="liquid">
       <a href="product/ascophyllum-nodosum-15-liquid/"><div class="thumb">🌊</div></a>
@@ -119,16 +210,8 @@
         <div class="from" data-from="ascophyllum-nodosum-15-liquid"><b>Price on WhatsApp</b></div>
         <a class="btn btn-green" href="product/ascophyllum-nodosum-15-liquid/">View and buy</a>
       </div>
-    </div><div class="card" data-cat="biostimulant" data-form="liquid">
-      <a href="product/ascophyllum-nodosum-7-liquid/"><div class="thumb"><img src="assets/img/ascophyllum-nodosum-7-liquid.jpg" alt="Ascophyllum nodosum 7% (Liquid)" loading="lazy"></div></a>
-      <div class="body">
-        <span class="tag">Seaweed extract · liquid</span>
-        <h3><a href="product/ascophyllum-nodosum-7-liquid/">Ascophyllum nodosum 7% (Liquid)</a></h3>
-        <div class="from" data-from="ascophyllum-nodosum-7-liquid"><b>Price on WhatsApp</b></div>
-        <a class="btn btn-green" href="product/ascophyllum-nodosum-7-liquid/">View and buy</a>
-      </div>
     </div></div>
-    <p style="text-align:center;margin-top:26px"><a href="products.html" class="btn btn-green">View all 42 products →</a></p>
+    <p style="text-align:center;margin-top:26px"><a href="products.html" class="btn btn-green">View all 43 products →</a></p>
   </div>
 </section>
 
@@ -137,7 +220,7 @@
     <h2 class="sec-title">Mango flowering season guides</h2>
     <p class="sec-sub">Free, practical steps from our crop team for the weeks before and during flowering.</p>
     <ul class="guide-links"><li><a href="guides/7-things-to-do-before-mango-flowering/">7 things to do before mango flowering</a><span>Seven steps that help mango trees flower evenly and keep panicles healthy: shoot maturity, irrigation, nitrogen, orchard cleaning, hopper scouting, mildew watch and spray timing.</span></li><li><a href="guides/irrigation-and-nutrition-before-mango-flowering/">Irrigation and nutrition before mango flowering</a><span>How mango growers manage water and feeding from harvest to flowering and fruit set, stage by stage.</span></li><li><a href="guides/mistakes-to-avoid-during-mango-flowering/">5 mistakes to avoid during mango flowering</a><span>Five common mistakes during mango flowering that cost flowers and fruit set, and what to do instead.</span></li><li><a href="guides/mango-hoppers-and-powdery-mildew/">Mango hoppers and powdery mildew at flowering: how to spot them early</a><span>How to scout for mango hoppers, powdery mildew and anthracnose on panicles, and when to act.</span></li></ul>
-    <p style="text-align:center;margin-top:18px"><a class="chip" href="crops/mango/">Mango</a> <a class="chip" href="crops/sugarcane/">Sugarcane</a> <a class="chip" href="crops/potato/">Potato</a> <a class="chip" href="crops/banana/">Banana</a> <a class="chip" href="crops/apple/">Apple</a> <a class="chip" href="crops/cotton/">Cotton</a> <a class="chip" href="crops/citrus/">Citrus</a> <a class="chip" href="crops/grapes/">Grapes</a> <a class="chip" href="crops/tea/">Tea</a> <a class="chip" href="crops/floriculture/">Flowers</a> <a class="chip" href="crops/hydroponics/">Hydroponics</a> <a class="chip" href="crops/polyhouse/">Poly house</a> <a class="chip" href="crops/pomegranate/">Pomegranate</a> <a class="chip" href="crops/coconut/">Coconut</a> <a class="chip" href="crops/chilli/">Chilli</a> <a class="chip" href="crops/onion/">Onion</a> <a class="chip" href="crops/tomato/">Tomato</a> <a class="chip" href="crops/papaya/">Papaya</a> <a class="chip" href="crops/strawberry/">Strawberry</a> <a class="chip" href="crops/cardamom/">Cardamom</a> <a class="chip" href="crops/coffee/">Coffee</a> <a class="chip" href="crops/turmeric/">Turmeric</a></p>
+    <p style="text-align:center;margin-top:18px"><a class="chip" href="crops/mango/">Mango</a> <a class="chip" href="crops/sugarcane/">Sugarcane</a> <a class="chip" href="crops/potato/">Potato</a> <a class="chip" href="crops/banana/">Banana</a> <a class="chip" href="crops/apple/">Apple</a> <a class="chip" href="crops/cotton/">Cotton</a> <a class="chip" href="crops/citrus/">Citrus</a> <a class="chip" href="crops/grapes/">Grapes</a> <a class="chip" href="crops/tea/">Tea</a> <a class="chip" href="crops/floriculture/">Flowers</a> <a class="chip" href="crops/hydroponics/">Hydroponics</a> <a class="chip" href="crops/polyhouse/">Poly house</a> <a class="chip" href="crops/pomegranate/">Pomegranate</a> <a class="chip" href="crops/coconut/">Coconut</a> <a class="chip" href="crops/chilli/">Chilli</a> <a class="chip" href="crops/onion/">Onion</a> <a class="chip" href="crops/tomato/">Tomato</a> <a class="chip" href="crops/papaya/">Papaya</a> <a class="chip" href="crops/strawberry/">Strawberry</a> <a class="chip" href="crops/cardamom/">Cardamom</a> <a class="chip" href="crops/coffee/">Coffee</a> <a class="chip" href="crops/turmeric/">Turmeric</a> <a class="chip" href="crops/paddy/">Paddy</a> <a class="chip" href="crops/wheat/">Wheat</a> <a class="chip" href="crops/maize/">Maize</a> <a class="chip" href="crops/bajra/">Bajra</a> <a class="chip" href="crops/jowar/">Jowar</a> <a class="chip" href="crops/ragi/">Ragi</a> <a class="chip" href="crops/barley/">Barley</a> <a class="chip" href="crops/brinjal/">Brinjal</a> <a class="chip" href="crops/okra/">Okra</a> <a class="chip" href="crops/cauliflower-cabbage/">Cauliflower and cabbage</a> <a class="chip" href="crops/cucurbits/">Cucumber and gourds</a> <a class="chip" href="crops/melons/">Watermelon and muskmelon</a> <a class="chip" href="crops/leafy-vegetables/">Leafy vegetables</a> <a class="chip" href="crops/peas-beans/">Peas and beans</a> <a class="chip" href="crops/garlic/">Garlic</a> <a class="chip" href="crops/ginger/">Ginger</a> <a class="chip" href="crops/soybean/">Soybean</a> <a class="chip" href="crops/groundnut/">Groundnut</a> <a class="chip" href="crops/mustard/">Mustard</a> <a class="chip" href="crops/castor/">Castor</a> <a class="chip" href="crops/sesame/">Sesame</a> <a class="chip" href="crops/chana/">Chana</a> <a class="chip" href="crops/pulses/">Tur, moong and urad</a> <a class="chip" href="crops/cumin/">Cumin</a> <a class="chip" href="crops/guava/">Guava</a> <a class="chip" href="crops/arecanut/">Areca nut</a> <a class="chip" href="crops/betel-vine/">Betel vine</a> <a class="chip" href="crops/tobacco/">Tobacco</a> <a class="chip" href="crops/fodder/">Fodder crops</a></p>
     <p style="text-align:center;margin-top:14px"><a class="btn btn-green" href="crops/">All crop guides</a> <a class="btn btn-accent" href="dose-calculator/">Dose calculator</a></p>
   </div>
 </section>
@@ -172,6 +255,8 @@
         <a href="policies.html#privacy">Privacy and terms</a>
         <a href="about/">About Kisan Haat</a>
         <a href="crops/">Crop guides</a>
+        <a href="faq/">Questions and answers</a>
+        <a href="https://b2b.gujaratbio.com">Bulk, dealer and export</a>
       </div>
     </div>
     <div class="fine">© Gujarat Bio Organics Pvt. Ltd. Results depend on crop, soil and season. Farmer experiences on this site are individual reports, not guarantees. Always follow label directions.</div>
@@ -180,5 +265,6 @@
 
 <a class="wa-float" href="https://wa.me/919978791167?text=Namaste%20%F0%9F%99%8F" aria-label="WhatsApp">💬</a>
 <script src="js/store.js"></script>
+<script src="js/tools.js"></script>
 </body>
 </html>

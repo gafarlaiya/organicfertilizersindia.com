@@ -43,7 +43,7 @@
       const dose = +$("c-dose").value, count = +$("c-count").value, rounds = Math.max(1, +$("c-rounds").value || 1);
       if (!(dose > 0 && count > 0)) { out.innerHTML = "<p>Enter the dose per pump and the number of pumps.</p>"; return; }
       total = dose * count * rounds;
-      how = `${dose} ml × ${count} pumps × ${rounds} spray${rounds > 1 ? "s" : ""}`;
+      how = `${dose} ${p.form === "solid" ? "g" : "ml"} × ${count} pumps × ${rounds} spray${rounds > 1 ? "s" : ""}`;
     } else {
       const d = +$("c-acre-dose").value, a = +$("c-acres").value, n = Math.max(1, +$("c-apps").value || 1);
       if (!(d > 0 && a > 0)) { out.innerHTML = "<p>Enter the dose per acre and the area.</p>"; return; }
@@ -78,6 +78,12 @@
     document.querySelector(".m-soil").hidden = m !== "soil";
     fill(); calc();
   }
+  function unitLabels() {
+    const p = products.find(x => x.id === $("c-product").value);
+    const u = p && p.form === "solid" ? "g" : "ml";
+    const lab = $("c-dose").closest("label");
+    if (lab && lab.firstChild) lab.firstChild.textContent = `Dose per pump or tank, from the label (${u})`;
+  }
   function fill() {
     const sel = $("c-product"), keep = sel.value;
     const list = products.filter(p => mode === "soil" || p.form === "liquid" || /soluble|powder/i.test(p.name));
@@ -85,6 +91,8 @@
     if (list.some(p => p.id === keep)) sel.value = keep;
     const want = new URLSearchParams(location.search).get("product");
     if (want && list.some(p => p.id === want) && !keep) sel.value = want;
+    else if (!keep) { const liq = list.find(p => p.form === "liquid"); if (liq) sel.value = liq.id; }
+    unitLabels();
   }
 
   window.addEventListener("DOMContentLoaded", async () => {
@@ -92,6 +100,7 @@
     products = db.products.filter(p => p.d2c_fit !== "Formulator / B2B only");
     document.querySelectorAll(".calc .tabs .chip").forEach(b => b.onclick = () => setMode(b.dataset.mode));
     document.querySelectorAll(".calc input, .calc select").forEach(el => el.addEventListener("input", calc));
+    $("c-product").addEventListener("change", () => { unitLabels(); calc(); });
     fill(); calc();
   });
 }

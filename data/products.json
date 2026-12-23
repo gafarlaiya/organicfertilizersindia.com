@@ -197,7 +197,10 @@
    "specs_url": "https://b2b.gujaratbio.com/products/humic-acid-51-granular",
    "packs": {
     "500g": null,
-    "1kg": null,
+    "1kg": {
+     "price": 249,
+     "mrp": 349
+    },
     "2kg": null,
     "4kg": null,
     "8kg": null,
@@ -276,7 +279,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 349,
+     "mrp": 549
+    },
     "5L": null
    }
   },
@@ -308,11 +314,14 @@
     "All crops"
    ],
    "dose": "Dose as per label and crop dose chart — ask on WhatsApp for your crop.",
-   "d2c_fit": "Formulator / B2B only",
+   "d2c_fit": "Good for farmers",
    "specs_url": "https://b2b.gujaratbio.com/products/humic-and-fulvic-acid-76-powder",
    "packs": {
     "500g": null,
-    "1kg": null,
+    "1kg": {
+     "price": 449,
+     "mrp": 649
+    },
     "2kg": null,
     "4kg": null,
     "8kg": null,
@@ -389,7 +398,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    },
    "image": "assets/img/ascophyllum-nodosum-7-liquid.jpg"
@@ -464,7 +476,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    }
   },
@@ -614,7 +629,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    }
   },
@@ -789,7 +807,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    }
   },
@@ -926,7 +947,10 @@
    "specs_url": "https://b2b.gujaratbio.com/products/humic-acid-seaweed-extract-granules",
    "packs": {
     "500g": null,
-    "1kg": null,
+    "1kg": {
+     "price": 249,
+     "mrp": 349
+    },
     "2kg": null,
     "4kg": null,
     "8kg": null,
@@ -1033,7 +1057,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    }
   },
@@ -1136,6 +1163,10 @@
    "d2c_fit": "Good for farmers",
    "specs_url": "https://b2b.gujaratbio.com/products/protein-hydrolysate-plant-source-27",
    "packs": {
+    "1kg": {
+     "price": 549,
+     "mrp": 849
+    },
     "250ml": null,
     "500ml": null,
     "1L": null,
@@ -1208,7 +1239,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    }
   },
@@ -1344,7 +1378,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 549,
+     "mrp": 849
+    },
     "5L": null
    }
   },
@@ -1413,7 +1450,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 549,
+     "mrp": 849
+    },
     "5L": null
    }
   },
@@ -1480,6 +1520,10 @@
    "d2c_fit": "Good for farmers",
    "specs_url": "https://b2b.gujaratbio.com/products/mycorrhizal-biofertiliser",
    "packs": {
+    "1kg": {
+     "price": 349,
+     "mrp": 549
+    },
     "250ml": null,
     "500ml": null,
     "1L": null,
@@ -1517,7 +1561,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 549,
+     "mrp": 849
+    },
     "5L": null
    }
   },
@@ -1552,7 +1599,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 549,
+     "mrp": 849
+    },
     "5L": null
    }
   },
@@ -1586,7 +1636,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    }
   },
@@ -1654,7 +1707,10 @@
    "packs": {
     "250ml": null,
     "500ml": null,
-    "1L": null,
+    "1L": {
+     "price": 449,
+     "mrp": 649
+    },
     "5L": null
    }
   },

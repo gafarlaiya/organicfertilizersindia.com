@@ -132,6 +132,180 @@
    "name": "Turmeric",
    "title": "Turmeric farming guide: planting, rhizome growth and disease",
    "desc": "Practical guides for turmeric growers: planting, yield and rhizome rot."
+  },
+  {
+   "id": "paddy",
+   "name": "Paddy",
+   "title": "Paddy farming guide: nursery, tillering and grain filling",
+   "desc": "Practical paddy (rice) guides for Indian growers: nursery and transplanting, tillering and grain filling, and blast and stem borer."
+  },
+  {
+   "id": "wheat",
+   "name": "Wheat",
+   "title": "Wheat farming guide: sowing, tillering and grain fill",
+   "desc": "Practical wheat guides for Indian growers: sowing, crown root and tillering, irrigation, and yellow rust."
+  },
+  {
+   "id": "maize",
+   "name": "Maize",
+   "title": "Maize farming guide: sowing, cob formation and fall armyworm",
+   "desc": "Practical maize guides for Indian growers: sowing, tasseling and cob filling, and fall armyworm."
+  },
+  {
+   "id": "bajra",
+   "name": "Bajra",
+   "title": "Bajra (pearl millet) farming guide",
+   "desc": "Practical bajra guides for growers in Rajasthan, Gujarat, Haryana, Maharashtra and Uttar Pradesh."
+  },
+  {
+   "id": "jowar",
+   "name": "Jowar",
+   "title": "Jowar (sorghum) farming guide",
+   "desc": "Practical jowar guides for kharif and rabi sorghum growers in Maharashtra, Karnataka, Telangana and beyond."
+  },
+  {
+   "id": "ragi",
+   "name": "Ragi",
+   "title": "Ragi (finger millet) farming guide",
+   "desc": "Practical ragi guides for growers in Karnataka, Tamil Nadu, Andhra Pradesh, Odisha and Uttarakhand."
+  },
+  {
+   "id": "barley",
+   "name": "Barley",
+   "title": "Barley farming guide",
+   "desc": "Practical barley guides for growers in Rajasthan, Uttar Pradesh, Madhya Pradesh, Haryana and Punjab."
+  },
+  {
+   "id": "brinjal",
+   "name": "Brinjal",
+   "title": "Brinjal farming guide: planting, fruiting and shoot and fruit borer",
+   "desc": "Practical brinjal (baingan) guides: planting, flowering and fruiting, and shoot and fruit borer."
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "title": "Okra (bhindi) farming guide",
+   "desc": "Practical okra guides: sowing, picking and yellow vein mosaic."
+  },
+  {
+   "id": "cauliflower-cabbage",
+   "name": "Cauliflower and cabbage",
+   "title": "Cauliflower and cabbage farming guide",
+   "desc": "Practical guides for cauliflower and cabbage: nursery and planting, head formation, and diamondback moth."
+  },
+  {
+   "id": "cucurbits",
+   "name": "Cucumber and gourds",
+   "title": "Cucumber and gourd farming guide",
+   "desc": "Practical guides for cucumber, bottle gourd, bitter gourd, ridge gourd and other cucurbits."
+  },
+  {
+   "id": "melons",
+   "name": "Watermelon and muskmelon",
+   "title": "Watermelon and muskmelon farming guide",
+   "desc": "Practical guides for watermelon and muskmelon growers."
+  },
+  {
+   "id": "leafy-vegetables",
+   "name": "Leafy vegetables",
+   "title": "Leafy vegetable farming guide",
+   "desc": "Practical guides for spinach, methi, coriander, amaranth and other leafy greens."
+  },
+  {
+   "id": "peas-beans",
+   "name": "Peas and beans",
+   "title": "Peas and beans farming guide",
+   "desc": "Practical guides for garden peas, French beans, cluster beans and other vegetable legumes."
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "title": "Garlic farming guide",
+   "desc": "Practical garlic guides for growers in Madhya Pradesh, Gujarat, Rajasthan and Uttar Pradesh."
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "title": "Ginger farming guide",
+   "desc": "Practical ginger guides for growers in Kerala, Karnataka, the North East and beyond."
+  },
+  {
+   "id": "soybean",
+   "name": "Soybean",
+   "title": "Soybean farming guide",
+   "desc": "Practical soybean guides for growers in Madhya Pradesh, Maharashtra and Rajasthan."
+  },
+  {
+   "id": "groundnut",
+   "name": "Groundnut",
+   "title": "Groundnut farming guide",
+   "desc": "Practical groundnut guides for growers in Gujarat, Rajasthan, Andhra Pradesh, Tamil Nadu and Karnataka."
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "title": "Mustard farming guide",
+   "desc": "Practical mustard (rai, sarson) guides for growers in Rajasthan, Haryana, Uttar Pradesh, Madhya Pradesh and Gujarat."
+  },
+  {
+   "id": "castor",
+   "name": "Castor",
+   "title": "Castor farming guide",
+   "desc": "Practical castor guides for growers in Gujarat and Rajasthan."
+  },
+  {
+   "id": "sesame",
+   "name": "Sesame",
+   "title": "Sesame (til) farming guide",
+   "desc": "Practical sesame guides for kharif and summer til growers."
+  },
+  {
+   "id": "chana",
+   "name": "Chana",
+   "title": "Chana (gram) farming guide",
+   "desc": "Practical chana guides for rabi growers in Madhya Pradesh, Maharashtra, Rajasthan, Gujarat and Karnataka."
+  },
+  {
+   "id": "pulses",
+   "name": "Tur, moong and urad",
+   "title": "Tur, moong and urad farming guide",
+   "desc": "Practical guides for pigeon pea (tur), green gram (moong) and black gram (urad) growers."
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "title": "Cumin (jeera) farming guide",
+   "desc": "Practical cumin guides for growers in Gujarat and Rajasthan."
+  },
+  {
+   "id": "guava",
+   "name": "Guava",
+   "title": "Guava farming guide",
+   "desc": "Practical guava guides for growers across India, including high-density orchards."
+  },
+  {
+   "id": "arecanut",
+   "name": "Areca nut",
+   "title": "Areca nut farming guide",
+   "desc": "Practical areca nut guides for growers in Karnataka, Kerala and Assam."
+  },
+  {
+   "id": "betel-vine",
+   "name": "Betel vine",
+   "title": "Betel vine (paan) farming guide",
+   "desc": "Practical betel vine guides for growers in West Bengal, Odisha, Karnataka, Kerala and Tamil Nadu."
+  },
+  {
+   "id": "tobacco",
+   "name": "Tobacco",
+   "title": "Tobacco farming guide",
+   "desc": "Practical guides for tobacco growers in Gujarat, Andhra Pradesh and Karnataka."
+  },
+  {
+   "id": "fodder",
+   "name": "Fodder crops",
+   "title": "Fodder crop guide",
+   "desc": "Practical guides for green fodder: napier, maize, jowar, berseem, lucerne and more."
   }
  ]
 }

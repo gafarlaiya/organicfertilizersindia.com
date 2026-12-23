@@ -552,6 +552,510 @@
    "desc": "How to spot rhizome rot and leaf spot in turmeric, and what growers do.",
    "stage": "disease",
    "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-a-healthy-paddy-nursery",
+   "crop": "paddy",
+   "title": "7 things to do for a healthy paddy nursery",
+   "desc": "Seven steps for a strong paddy nursery: seed, seed treatment, bed, water, feeding, pest watch and seedling age.",
+   "stage": "nursery",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-reduce-paddy-tillers-and-grain-filling",
+   "crop": "paddy",
+   "title": "5 mistakes that reduce paddy tillers and grain filling",
+   "desc": "Five mistakes that cut paddy tiller count and grain filling, and what to do instead.",
+   "stage": "tillering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "blast-and-stem-borer-in-paddy",
+   "crop": "paddy",
+   "title": "Blast and stem borer in paddy: how to spot them early",
+   "desc": "How to recognise blast disease and stem borer in paddy, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-wheat-sowing",
+   "crop": "wheat",
+   "title": "7 things to do before wheat sowing",
+   "desc": "Seven steps before sowing wheat: timing, seed, seed treatment, field, organic matter, basal feed and sowing method.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-wheat-irrigation-and-feeding",
+   "crop": "wheat",
+   "title": "5 mistakes to avoid in wheat irrigation and feeding",
+   "desc": "Five irrigation and feeding mistakes that reduce wheat tillers and grain weight.",
+   "stage": "growth",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "yellow-rust-in-wheat",
+   "crop": "wheat",
+   "title": "Yellow rust in wheat: how to spot it early",
+   "desc": "How to spot yellow (stripe) rust in wheat and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-maize-sowing",
+   "crop": "maize",
+   "title": "7 things to do before maize sowing",
+   "desc": "Seven steps before sowing maize: hybrid, seed treatment, field, drainage, organic matter, spacing and basal feed.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-at-maize-tasseling-and-cob-filling",
+   "crop": "maize",
+   "title": "5 mistakes to avoid at maize tasseling and cob filling",
+   "desc": "Five mistakes that leave maize cobs small or poorly filled.",
+   "stage": "cob",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "fall-armyworm-in-maize",
+   "crop": "maize",
+   "title": "Fall armyworm in maize: how to spot it early",
+   "desc": "How to spot fall armyworm damage in maize and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-bajra-sowing",
+   "crop": "bajra",
+   "title": "7 things to do before bajra sowing",
+   "desc": "Seven steps for a good bajra stand on light, dry soils.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-bajra",
+   "crop": "bajra",
+   "title": "5 mistakes to avoid in bajra",
+   "desc": "Five mistakes that reduce bajra earhead size and grain.",
+   "stage": "growth",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-jowar-sowing",
+   "crop": "jowar",
+   "title": "7 things to do before jowar sowing",
+   "desc": "Seven steps before sowing jowar for grain or fodder.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-jowar",
+   "crop": "jowar",
+   "title": "5 mistakes to avoid in jowar",
+   "desc": "Five mistakes that reduce jowar grain and fodder yield.",
+   "stage": "growth",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-a-good-ragi-crop",
+   "crop": "ragi",
+   "title": "7 things to do for a good ragi crop",
+   "desc": "Seven steps for a strong ragi crop, from seed to weeding.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "blast-in-ragi",
+   "crop": "ragi",
+   "title": "Blast in ragi: how to spot it",
+   "desc": "How to spot blast in ragi leaves, neck and fingers, and what growers do.",
+   "stage": "growth",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-barley-sowing",
+   "crop": "barley",
+   "title": "7 things to do before barley sowing",
+   "desc": "Seven steps before sowing barley for feed or malt.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-barley",
+   "crop": "barley",
+   "title": "5 mistakes to avoid in barley",
+   "desc": "Five mistakes that reduce barley yield and malting quality.",
+   "stage": "growth",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-transplanting-brinjal",
+   "crop": "brinjal",
+   "title": "7 things to do before transplanting brinjal",
+   "desc": "Seven steps before transplanting brinjal for a long, healthy picking season.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-reduce-brinjal-flowering-and-fruiting",
+   "crop": "brinjal",
+   "title": "5 mistakes that reduce brinjal flowering and fruiting",
+   "desc": "Five mistakes that cause flower drop and small fruit in brinjal.",
+   "stage": "fruiting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "shoot-and-fruit-borer-in-brinjal",
+   "crop": "brinjal",
+   "title": "Shoot and fruit borer in brinjal",
+   "desc": "How to spot brinjal shoot and fruit borer and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-okra-sowing",
+   "crop": "okra",
+   "title": "7 things to do before okra sowing",
+   "desc": "Seven steps before sowing okra for a long, clean picking season.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-okra-picking-season",
+   "crop": "okra",
+   "title": "5 mistakes to avoid in okra picking season",
+   "desc": "Five mistakes that lower okra quality and yield.",
+   "stage": "picking",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "yellow-vein-mosaic-in-okra",
+   "crop": "okra",
+   "title": "Yellow vein mosaic in okra",
+   "desc": "How to spot yellow vein mosaic virus in okra and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-cauliflower-and-cabbage",
+   "crop": "cauliflower-cabbage",
+   "title": "7 things to do before planting cauliflower and cabbage",
+   "desc": "Seven steps before planting cauliflower and cabbage.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-spoil-cauliflower-curds-and-cabbage-heads",
+   "crop": "cauliflower-cabbage",
+   "title": "5 mistakes that spoil cauliflower curds and cabbage heads",
+   "desc": "Five mistakes that cause loose, discoloured or split heads.",
+   "stage": "heads",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "diamondback-moth-in-cabbage-and-cauliflower",
+   "crop": "cauliflower-cabbage",
+   "title": "Diamondback moth in cabbage and cauliflower",
+   "desc": "How to spot diamondback moth and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-sowing-cucumber-and-gourds",
+   "crop": "cucurbits",
+   "title": "7 things to do before sowing cucumber and gourds",
+   "desc": "Seven steps before sowing cucurbits.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-cause-poor-fruit-set-in-cucurbits",
+   "crop": "cucurbits",
+   "title": "5 mistakes that cause poor fruit set in cucurbits",
+   "desc": "Five mistakes that cause flower drop and misshapen fruit in cucumber and gourds.",
+   "stage": "fruiting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "fruit-fly-and-downy-mildew-in-cucurbits",
+   "crop": "cucurbits",
+   "title": "Fruit fly and downy mildew in cucurbits",
+   "desc": "How to spot fruit fly and downy mildew in cucumber and gourds, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-sowing-watermelon-and-muskmelon",
+   "crop": "melons",
+   "title": "7 things to do before sowing watermelon and muskmelon",
+   "desc": "Seven steps before sowing melons.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-melon-fruit-growth",
+   "crop": "melons",
+   "title": "5 mistakes to avoid during melon fruit growth",
+   "desc": "Five mistakes that lower melon size and sweetness.",
+   "stage": "fruiting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-tips-for-tender-fast-growing-leafy-vegetables",
+   "crop": "leafy-vegetables",
+   "title": "7 tips for tender, fast-growing leafy vegetables",
+   "desc": "Seven tips for fast, tender spinach, methi, coriander and other greens.",
+   "stage": "growing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-with-leafy-vegetables",
+   "crop": "leafy-vegetables",
+   "title": "5 mistakes to avoid with leafy vegetables",
+   "desc": "Five mistakes that make greens tough, yellow or unsellable.",
+   "stage": "growing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-sowing-peas-and-beans",
+   "crop": "peas-beans",
+   "title": "7 things to do before sowing peas and beans",
+   "desc": "Seven steps before sowing vegetable peas and beans.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-cause-flower-drop-in-peas-and-beans",
+   "crop": "peas-beans",
+   "title": "5 mistakes that cause flower drop in peas and beans",
+   "desc": "Five mistakes that reduce pod set in peas and beans.",
+   "stage": "pods",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-garlic",
+   "crop": "garlic",
+   "title": "7 things to do before planting garlic",
+   "desc": "Seven steps before planting garlic.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-reduce-garlic-bulb-size",
+   "crop": "garlic",
+   "title": "5 mistakes that reduce garlic bulb size",
+   "desc": "Five mistakes that leave garlic bulbs small or poor in storage.",
+   "stage": "bulb",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-ginger",
+   "crop": "ginger",
+   "title": "7 things to do before planting ginger",
+   "desc": "Seven steps before planting ginger.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "soft-rot-in-ginger",
+   "crop": "ginger",
+   "title": "Soft rot in ginger",
+   "desc": "How to spot soft rot in ginger and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-soybean-sowing",
+   "crop": "soybean",
+   "title": "7 things to do before soybean sowing",
+   "desc": "Seven steps before sowing soybean.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-reduce-soybean-pod-filling",
+   "crop": "soybean",
+   "title": "5 mistakes that reduce soybean pod filling",
+   "desc": "Five mistakes that cost soybean pods and seed weight.",
+   "stage": "pods",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-groundnut-sowing",
+   "crop": "groundnut",
+   "title": "7 things to do before groundnut sowing",
+   "desc": "Seven steps before sowing groundnut.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-reduce-groundnut-pod-yield",
+   "crop": "groundnut",
+   "title": "5 mistakes that reduce groundnut pod yield",
+   "desc": "Five mistakes that cost groundnut pods.",
+   "stage": "pods",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-mustard-sowing",
+   "crop": "mustard",
+   "title": "7 things to do before mustard sowing",
+   "desc": "Seven steps before sowing mustard.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "aphids-in-mustard",
+   "crop": "mustard",
+   "title": "Aphids in mustard",
+   "desc": "How to spot mustard aphids and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-castor-sowing",
+   "crop": "castor",
+   "title": "7 things to do before castor sowing",
+   "desc": "Seven steps before sowing castor.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-castor",
+   "crop": "castor",
+   "title": "5 mistakes to avoid in castor",
+   "desc": "Five mistakes that reduce castor spikes and seed yield.",
+   "stage": "spikes",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-a-good-sesame-crop",
+   "crop": "sesame",
+   "title": "7 things to do for a good sesame crop",
+   "desc": "Seven steps for a good sesame crop.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-sesame",
+   "crop": "sesame",
+   "title": "5 mistakes to avoid in sesame",
+   "desc": "Five mistakes that cost sesame yield.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-chana-sowing",
+   "crop": "chana",
+   "title": "7 things to do before chana sowing",
+   "desc": "Seven steps before sowing chana.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "pod-borer-and-wilt-in-chana",
+   "crop": "chana",
+   "title": "Pod borer and wilt in chana",
+   "desc": "How to spot pod borer and wilt in chana, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-sowing-tur-moong-and-urad",
+   "crop": "pulses",
+   "title": "7 things to do before sowing tur, moong and urad",
+   "desc": "Seven steps before sowing pulses.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-that-cause-flower-drop-in-pulses",
+   "crop": "pulses",
+   "title": "5 mistakes that cause flower drop in pulses",
+   "desc": "Five mistakes that reduce pod set in tur, moong and urad.",
+   "stage": "pods",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-cumin-sowing",
+   "crop": "cumin",
+   "title": "7 things to do before cumin sowing",
+   "desc": "Seven steps before sowing cumin.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "blight-and-wilt-in-cumin",
+   "crop": "cumin",
+   "title": "Blight and wilt in cumin",
+   "desc": "How to spot blight and wilt in cumin, and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-guava-crop-regulation",
+   "crop": "guava",
+   "title": "7 things to do for guava crop regulation",
+   "desc": "Seven steps to take the guava crop you want.",
+   "stage": "bahar",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "fruit-fly-and-wilt-in-guava",
+   "crop": "guava",
+   "title": "Fruit fly and wilt in guava",
+   "desc": "How to spot fruit fly and wilt in guava, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-areca-nut-palms",
+   "crop": "arecanut",
+   "title": "7 things to do for areca nut palms",
+   "desc": "Seven care steps for areca nut palms through the year.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "fruit-rot-in-areca-nut",
+   "crop": "arecanut",
+   "title": "Fruit rot (koleroga) in areca nut",
+   "desc": "How to spot fruit rot in areca nut and what growers do.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-healthy-betel-vines",
+   "crop": "betel-vine",
+   "title": "7 things to do for healthy betel vines",
+   "desc": "Seven steps for healthy betel vines and good leaves.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "foot-rot-and-leaf-spot-in-betel-vine",
+   "crop": "betel-vine",
+   "title": "Foot rot and leaf spot in betel vine",
+   "desc": "How to spot foot rot and leaf spot in betel vine.",
+   "stage": "care",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-for-a-good-tobacco-crop",
+   "crop": "tobacco",
+   "title": "7 things to do for a good tobacco crop",
+   "desc": "Seven steps for a good tobacco crop.",
+   "stage": "crop",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-tips-for-more-green-fodder-per-acre",
+   "crop": "fodder",
+   "title": "7 tips for more green fodder per acre",
+   "desc": "Seven tips for higher green fodder yield and faster regrowth.",
+   "stage": "growing",
+   "date": "2026-12-23"
   }
  ]
 }

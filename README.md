@@ -34,3 +34,12 @@ Liquids: 250ml/500ml/1L/5L. Solids: 500g/1kg/2kg/4kg/8kg/25kg. To regenerate the
 3. Future updates: push to GitHub, click Deploy (or enable the webhook Hostinger shows for auto-deploy on push).
 
 Alternative without GitHub: zip these files and upload via Hostinger File Manager into `public_html`.
+
+## Catalogue and prices
+Kits and single-product prices come from the owner's combo catalogue CSV:
+
+    python3 tools/import_catalogue.py /path/to/gbo-master-combo-catalogue.csv
+    python3 tools/build_site.py
+
+Only public fields are written to data/kits.json. Never commit the CSV (it holds cost and margin); *.csv is git-ignored.
+New crop pages and guides: add a file in tools/newcrops/ and run `python3 tools/newcrops/gen.py` before building.
