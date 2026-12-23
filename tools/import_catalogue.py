@@ -48,8 +48,19 @@ CROP = {
 def slug(s):
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
 
+FIX = [
+    (r"\s*\(Later Wave\)", ""), (r"\s*-\s*Single Hero\b", ""), (r"\s*\(Split Dispatch\)", " (Sent in Parts)"),
+    (r";?\s*gentle on leaves/flowers/fruit per owner note[^,;]*", ""), (r",?\s*split dispatch for expiry/cash-flow", ", sent in parts through the season"),
+    (r"in 2-3 dispatches", "sent in 2 to 3 parts"), (r",?\s*split dispatch\b", ", sent in parts"), (r",\s*2-3 dispatches", ", sent in 2 to 3 parts"),
+    (r"^(\d+) units split$", r"\1 units, sent in parts"), (r"10-acre planning, split", "10-acre pack, sent in parts"),
+    (r"confirm crop suitability", "ask us if it suits your crop"), (r"^Single-component hero vs all-in-one tonic bottles$", "Single product"),
+]
+def tidy(s):
+    s = s.strip()
+    for a, b in FIX: s = re.sub(a, b, s, flags=re.I)
+    return s.strip()
 def clean_need(s):
-    return re.sub(r"^(Premium|Farmer Combo|Starter|Value|Basic|Economy)\s*-\s*", "", s.strip())
+    return tidy(re.sub(r"^(Premium|Farmer Combo|Starter|Value|Basic|Economy)\s*-\s*", "", s.strip()))
 
 def clean_pack(s):
     if s.lower().startswith("1 retail unit/component"):
@@ -75,16 +86,17 @@ def main(path):
         comps = [c.strip() for c in r["Components"].split("+")]
         for c in comps:
             if c not in COMP: print("unmapped component:", c)
-        s = slug(r["Combo_Name"])
+        name = tidy(r["Combo_Name"])
+        s = slug(name)
         if s in seen: s = f"{s}-{r['SKU'].lower()}"
         seen.add(s)
         mrp = num(r["MRP_INR"])
         kit = {
-            "sku": r["SKU"].strip(), "id": s, "name": r["Combo_Name"].strip(),
+            "sku": r["SKU"].strip(), "id": s, "name": name,
             "crop": crop, "crop_label": r["Crop"].replace(" (Later Wave)", "").strip(), "group": r["Crop_Group"].strip(),
             "stage": r["Stage"].strip(), "need": clean_need(r["Problem_or_Need"]),
             "components": [{"name": c, "product": COMP.get(c)} for c in comps],
-            "pack": clean_pack(r["Pack_Size"]), "price": price,
+            "pack": tidy(clean_pack(r["Pack_Size"])), "price": price,
             "mrp": mrp if mrp and mrp > price else None,
             "hero": r["Hero_Priority"].startswith("P1"), "single": r["SKU"].startswith("SGL"),
         }

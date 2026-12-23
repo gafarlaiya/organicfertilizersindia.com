@@ -34,7 +34,7 @@
    "crop_label": "Mango",
    "group": "Fruit",
    "stage": "Flowering",
-   "need": "Flowering-stage nutrition; gentle on leaves/flowers/fruit per owner note 23 Dec 2026",
+   "need": "Flowering-stage nutrition",
    "components": [
     {
      "name": "Immunity Mango Special",
@@ -3244,7 +3244,7 @@
    "crop_label": "Multi-crop",
    "group": "Existing catalogue",
    "stage": "Soil application; confirm crop suitability",
-   "need": "Soil application; confirm crop suitability",
+   "need": "Soil application; ask us if it suits your crop",
    "components": [
     {
      "name": "Azotobacter",
@@ -3379,13 +3379,13 @@
   },
   {
    "sku": "BAN07",
-   "id": "banana-season-orchard-kit-split-dispatch",
-   "name": "Banana Season Orchard Kit (Split Dispatch)",
+   "id": "banana-season-orchard-kit-sent-in-parts",
+   "name": "Banana Season Orchard Kit (Sent in Parts)",
    "crop": "banana",
    "crop_label": "Banana",
    "group": "Fruit",
    "stage": "Full season",
-   "need": "3-stage nutrition, split dispatch for expiry/cash-flow",
+   "need": "3-stage nutrition, sent in parts through the season",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -3408,7 +3408,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units, 2-3 dispatches",
+   "pack": "5 units, sent in 2 to 3 parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -3528,13 +3528,13 @@
   },
   {
    "sku": "TOM06",
-   "id": "tomato-season-kit-split-dispatch",
-   "name": "Tomato Season Kit (Split Dispatch)",
+   "id": "tomato-season-kit-sent-in-parts",
+   "name": "Tomato Season Kit (Sent in Parts)",
    "crop": "tomato",
    "crop_label": "Tomato",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -3553,7 +3553,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -3702,13 +3702,13 @@
   },
   {
    "sku": "BRI06",
-   "id": "brinjal-season-kit-split-dispatch",
-   "name": "Brinjal Season Kit (Split Dispatch)",
+   "id": "brinjal-season-kit-sent-in-parts",
+   "name": "Brinjal Season Kit (Sent in Parts)",
    "crop": "brinjal",
    "crop_label": "Brinjal",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -3727,7 +3727,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -3876,13 +3876,13 @@
   },
   {
    "sku": "OKR06",
-   "id": "okra-bhindi-season-kit-split-dispatch",
-   "name": "Okra (Bhindi) Season Kit (Split Dispatch)",
+   "id": "okra-bhindi-season-kit-sent-in-parts",
+   "name": "Okra (Bhindi) Season Kit (Sent in Parts)",
    "crop": "okra",
    "crop_label": "Okra (Bhindi)",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -3901,7 +3901,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -4050,13 +4050,13 @@
   },
   {
    "sku": "COL06",
-   "id": "cauliflower-cabbage-season-kit-split-dispatch",
-   "name": "Cauliflower & Cabbage Season Kit (Split Dispatch)",
+   "id": "cauliflower-cabbage-season-kit-sent-in-parts",
+   "name": "Cauliflower & Cabbage Season Kit (Sent in Parts)",
    "crop": "cauliflower-cabbage",
    "crop_label": "Cauliflower & Cabbage",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -4075,7 +4075,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -4224,13 +4224,13 @@
   },
   {
    "sku": "CUC06",
-   "id": "cucurbits-cucumber-gourd-season-kit-split-dispatch",
-   "name": "Cucurbits (Cucumber/Gourd) Season Kit (Split Dispatch)",
+   "id": "cucurbits-cucumber-gourd-season-kit-sent-in-parts",
+   "name": "Cucurbits (Cucumber/Gourd) Season Kit (Sent in Parts)",
    "crop": "cucurbits",
    "crop_label": "Cucurbits (Cucumber/Gourd)",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -4249,7 +4249,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -4398,13 +4398,13 @@
   },
   {
    "sku": "WML06",
-   "id": "watermelon-muskmelon-season-kit-split-dispatch",
-   "name": "Watermelon & Muskmelon Season Kit (Split Dispatch)",
+   "id": "watermelon-muskmelon-season-kit-sent-in-parts",
+   "name": "Watermelon & Muskmelon Season Kit (Sent in Parts)",
    "crop": "melons",
    "crop_label": "Watermelon & Muskmelon",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -4423,7 +4423,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -4676,13 +4676,13 @@
   },
   {
    "sku": "GAR05",
-   "id": "garlic-season-kit-split-dispatch",
-   "name": "Garlic Season Kit (Split Dispatch)",
+   "id": "garlic-season-kit-sent-in-parts",
+   "name": "Garlic Season Kit (Sent in Parts)",
    "crop": "garlic",
    "crop_label": "Garlic",
    "group": "Spice",
    "stage": "Full season",
-   "need": "Long-duration crop, split dispatch",
+   "need": "Long-duration crop, sent in parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -4705,7 +4705,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units split",
+   "pack": "5 units, sent in parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -4821,13 +4821,13 @@
   },
   {
    "sku": "TUR05",
-   "id": "turmeric-season-kit-split-dispatch",
-   "name": "Turmeric Season Kit (Split Dispatch)",
+   "id": "turmeric-season-kit-sent-in-parts",
+   "name": "Turmeric Season Kit (Sent in Parts)",
    "crop": "turmeric",
    "crop_label": "Turmeric",
    "group": "Spice",
    "stage": "Full season",
-   "need": "Long-duration crop, split dispatch",
+   "need": "Long-duration crop, sent in parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -4850,7 +4850,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units split",
+   "pack": "5 units, sent in parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -4966,13 +4966,13 @@
   },
   {
    "sku": "GIN05",
-   "id": "ginger-season-kit-split-dispatch",
-   "name": "Ginger Season Kit (Split Dispatch)",
+   "id": "ginger-season-kit-sent-in-parts",
+   "name": "Ginger Season Kit (Sent in Parts)",
    "crop": "ginger",
    "crop_label": "Ginger",
    "group": "Spice",
    "stage": "Full season",
-   "need": "Long-duration crop, split dispatch",
+   "need": "Long-duration crop, sent in parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -4995,7 +4995,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units split",
+   "pack": "5 units, sent in parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -6103,13 +6103,13 @@
   },
   {
    "sku": "PAP07",
-   "id": "papaya-season-orchard-kit-split-dispatch",
-   "name": "Papaya Season Orchard Kit (Split Dispatch)",
+   "id": "papaya-season-orchard-kit-sent-in-parts",
+   "name": "Papaya Season Orchard Kit (Sent in Parts)",
    "crop": "papaya",
    "crop_label": "Papaya",
    "group": "Fruit",
    "stage": "Full season",
-   "need": "3-stage nutrition, split dispatch for expiry/cash-flow",
+   "need": "3-stage nutrition, sent in parts through the season",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -6132,7 +6132,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units, 2-3 dispatches",
+   "pack": "5 units, sent in 2 to 3 parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -6281,13 +6281,13 @@
   },
   {
    "sku": "POM07",
-   "id": "pomegranate-season-orchard-kit-split-dispatch",
-   "name": "Pomegranate Season Orchard Kit (Split Dispatch)",
+   "id": "pomegranate-season-orchard-kit-sent-in-parts",
+   "name": "Pomegranate Season Orchard Kit (Sent in Parts)",
    "crop": "pomegranate",
    "crop_label": "Pomegranate",
    "group": "Fruit",
    "stage": "Full season",
-   "need": "3-stage nutrition, split dispatch for expiry/cash-flow",
+   "need": "3-stage nutrition, sent in parts through the season",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -6310,7 +6310,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units, 2-3 dispatches",
+   "pack": "5 units, sent in 2 to 3 parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -6484,13 +6484,13 @@
   },
   {
    "sku": "GUA07",
-   "id": "guava-season-orchard-kit-split-dispatch",
-   "name": "Guava Season Orchard Kit (Split Dispatch)",
+   "id": "guava-season-orchard-kit-sent-in-parts",
+   "name": "Guava Season Orchard Kit (Sent in Parts)",
    "crop": "guava",
    "crop_label": "Guava",
    "group": "Fruit",
    "stage": "Full season",
-   "need": "3-stage nutrition, split dispatch for expiry/cash-flow",
+   "need": "3-stage nutrition, sent in parts through the season",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -6513,7 +6513,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units, 2-3 dispatches",
+   "pack": "5 units, sent in 2 to 3 parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -6662,13 +6662,13 @@
   },
   {
    "sku": "GRP07",
-   "id": "grapes-season-orchard-kit-split-dispatch",
-   "name": "Grapes Season Orchard Kit (Split Dispatch)",
+   "id": "grapes-season-orchard-kit-sent-in-parts",
+   "name": "Grapes Season Orchard Kit (Sent in Parts)",
    "crop": "grapes",
    "crop_label": "Grapes",
    "group": "Fruit",
    "stage": "Full season",
-   "need": "3-stage nutrition, split dispatch for expiry/cash-flow",
+   "need": "3-stage nutrition, sent in parts through the season",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -6691,7 +6691,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units, 2-3 dispatches",
+   "pack": "5 units, sent in 2 to 3 parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -6699,8 +6699,8 @@
   },
   {
    "sku": "APL01",
-   "id": "apple-later-wave-young-plant-establishment",
-   "name": "Apple (Later Wave) Young Plant Establishment",
+   "id": "apple-young-plant-establishment",
+   "name": "Apple Young Plant Establishment",
    "crop": "apple",
    "crop_label": "Apple",
    "group": "Fruit",
@@ -6728,8 +6728,8 @@
   },
   {
    "sku": "APL02",
-   "id": "apple-later-wave-pre-flowering-nutrition",
-   "name": "Apple (Later Wave) Pre-Flowering Nutrition",
+   "id": "apple-pre-flowering-nutrition",
+   "name": "Apple Pre-Flowering Nutrition",
    "crop": "apple",
    "crop_label": "Apple",
    "group": "Fruit",
@@ -6757,8 +6757,8 @@
   },
   {
    "sku": "APL03",
-   "id": "apple-later-wave-flowering-fruit-set-support",
-   "name": "Apple (Later Wave) Flowering & Fruit-Set Support",
+   "id": "apple-flowering-fruit-set-support",
+   "name": "Apple Flowering & Fruit-Set Support",
    "crop": "apple",
    "crop_label": "Apple",
    "group": "Fruit",
@@ -6782,8 +6782,8 @@
   },
   {
    "sku": "APL04",
-   "id": "apple-later-wave-fruit-size-quality",
-   "name": "Apple (Later Wave) Fruit Size & Quality",
+   "id": "apple-fruit-size-quality",
+   "name": "Apple Fruit Size & Quality",
    "crop": "apple",
    "crop_label": "Apple",
    "group": "Fruit",
@@ -6811,8 +6811,8 @@
   },
   {
    "sku": "APL05",
-   "id": "apple-later-wave-post-harvest-recovery",
-   "name": "Apple (Later Wave) Post-Harvest Recovery",
+   "id": "apple-post-harvest-recovery",
+   "name": "Apple Post-Harvest Recovery",
    "crop": "apple",
    "crop_label": "Apple",
    "group": "Fruit",
@@ -6840,8 +6840,8 @@
   },
   {
    "sku": "APL06",
-   "id": "apple-later-wave-stress-recovery",
-   "name": "Apple (Later Wave) Stress Recovery",
+   "id": "apple-stress-recovery",
+   "name": "Apple Stress Recovery",
    "crop": "apple",
    "crop_label": "Apple",
    "group": "Fruit",
@@ -6865,13 +6865,13 @@
   },
   {
    "sku": "APL07",
-   "id": "apple-later-wave-season-orchard-kit-split-dispatch",
-   "name": "Apple (Later Wave) Season Orchard Kit (Split Dispatch)",
+   "id": "apple-season-orchard-kit-sent-in-parts",
+   "name": "Apple Season Orchard Kit (Sent in Parts)",
    "crop": "apple",
    "crop_label": "Apple",
    "group": "Fruit",
    "stage": "Full season",
-   "need": "3-stage nutrition, split dispatch for expiry/cash-flow",
+   "need": "3-stage nutrition, sent in parts through the season",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -6894,7 +6894,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units, 2-3 dispatches",
+   "pack": "5 units, sent in 2 to 3 parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -7881,13 +7881,13 @@
   },
   {
    "sku": "STR07",
-   "id": "strawberry-season-orchard-kit-split-dispatch",
-   "name": "Strawberry Season Orchard Kit (Split Dispatch)",
+   "id": "strawberry-season-orchard-kit-sent-in-parts",
+   "name": "Strawberry Season Orchard Kit (Sent in Parts)",
    "crop": "strawberry",
    "crop_label": "Strawberry",
    "group": "Fruit",
    "stage": "Full season",
-   "need": "3-stage nutrition, split dispatch for expiry/cash-flow",
+   "need": "3-stage nutrition, sent in parts through the season",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -7910,7 +7910,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "5 units, 2-3 dispatches",
+   "pack": "5 units, sent in 2 to 3 parts",
    "price": 2049,
    "mrp": 2849,
    "hero": false,
@@ -8059,13 +8059,13 @@
   },
   {
    "sku": "MAR06",
-   "id": "marigold-floriculture-season-kit-split-dispatch",
-   "name": "Marigold & Floriculture Season Kit (Split Dispatch)",
+   "id": "marigold-floriculture-season-kit-sent-in-parts",
+   "name": "Marigold & Floriculture Season Kit (Sent in Parts)",
    "crop": "floriculture",
    "crop_label": "Marigold & Floriculture",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -8084,7 +8084,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -8233,13 +8233,13 @@
   },
   {
    "sku": "LEA06",
-   "id": "leafy-vegetables-season-kit-split-dispatch",
-   "name": "Leafy Vegetables Season Kit (Split Dispatch)",
+   "id": "leafy-vegetables-season-kit-sent-in-parts",
+   "name": "Leafy Vegetables Season Kit (Sent in Parts)",
    "crop": "leafy-vegetables",
    "crop_label": "Leafy Vegetables",
    "group": "Vegetable",
    "stage": "Full season",
-   "need": "Stage-wise nutrition in 2-3 dispatches",
+   "need": "Stage-wise nutrition sent in 2 to 3 parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -8258,7 +8258,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "4 units, split dispatch",
+   "pack": "4 units, sent in parts",
    "price": 1649,
    "mrp": 2349,
    "hero": false,
@@ -9525,7 +9525,7 @@
    "crop_label": "Multi-crop",
    "group": "Universal",
    "stage": "10-acre farm pack",
-   "need": "10-acre value pack, split dispatch",
+   "need": "10-acre value pack, sent in parts",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -9548,7 +9548,7 @@
      "product": "protein-hydrolysate-plant-source-25-liquid-granule-or-powder"
     }
    ],
-   "pack": "10-acre planning, split",
+   "pack": "10-acre pack, sent in parts",
    "price": 15149,
    "mrp": 21049,
    "hero": false,
@@ -9556,13 +9556,13 @@
   },
   {
    "sku": "SGL01",
-   "id": "humic-and-fulvic-acid-25-05-liquid-single-hero-1l",
-   "name": "Humic and Fulvic Acid 25.05% Liquid - Single Hero 1L",
+   "id": "humic-and-fulvic-acid-25-05-liquid-1l",
+   "name": "Humic and Fulvic Acid 25.05% Liquid 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Humic and Fulvic Acid 25.05% Liquid",
@@ -9577,13 +9577,13 @@
   },
   {
    "sku": "SGL02",
-   "id": "ascophyllum-nodosum-7-liquid-single-hero-1l",
-   "name": "Ascophyllum nodosum 7% Liquid - Single Hero 1L",
+   "id": "ascophyllum-nodosum-7-liquid-1l",
+   "name": "Ascophyllum nodosum 7% Liquid 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -9598,13 +9598,13 @@
   },
   {
    "sku": "SGL03",
-   "id": "kappaphycus-alvarezii-9-5-liquid-single-hero-1l",
-   "name": "Kappaphycus alvarezii 9.5% Liquid - Single Hero 1L",
+   "id": "kappaphycus-alvarezii-9-5-liquid-1l",
+   "name": "Kappaphycus alvarezii 9.5% Liquid 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -9619,13 +9619,13 @@
   },
   {
    "sku": "SGL04",
-   "id": "protein-hydrolysates-25-plant-source-liquid-single-hero-1l",
-   "name": "Protein Hydrolysates 25% (Plant Source) Liquid - Single Hero 1L",
+   "id": "protein-hydrolysates-25-plant-source-liquid-1l",
+   "name": "Protein Hydrolysates 25% (Plant Source) Liquid 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Protein Hydrolysates 25% (Plant Source) Liquid",
@@ -9640,13 +9640,13 @@
   },
   {
    "sku": "SGL05",
-   "id": "protein-hydrolysate-amino-acids-10-plant-source-liquid-single-hero-1l",
-   "name": "Protein hydrolysate (Amino acids 10%) (Plant Source) Liquid - Single Hero 1L",
+   "id": "protein-hydrolysate-amino-acids-10-plant-source-liquid-1l",
+   "name": "Protein hydrolysate (Amino acids 10%) (Plant Source) Liquid 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Protein hydrolysate (Amino acids 10%) (Plant Source) Liquid",
@@ -9661,13 +9661,13 @@
   },
   {
    "sku": "SGL06",
-   "id": "humic-and-fulvic-acid-76-powder-single-hero-1kg",
-   "name": "Humic and Fulvic Acid 76% Powder - Single Hero 1kg",
+   "id": "humic-and-fulvic-acid-76-powder-1kg",
+   "name": "Humic and Fulvic Acid 76% Powder 1kg",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Humic and Fulvic Acid 76% Powder",
@@ -9682,13 +9682,13 @@
   },
   {
    "sku": "SGL07",
-   "id": "humic-acid-51-granular-single-hero-1kg",
-   "name": "Humic Acid 51% Granular - Single Hero 1kg",
+   "id": "humic-acid-51-granular-1kg",
+   "name": "Humic Acid 51% Granular 1kg",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Humic Acid 51% Granular",
@@ -9703,13 +9703,13 @@
   },
   {
    "sku": "SGL08",
-   "id": "mycorrhizal-biofertilisers-single-hero-1kg",
-   "name": "Mycorrhizal Biofertilisers - Single Hero 1kg",
+   "id": "mycorrhizal-biofertilisers-1kg",
+   "name": "Mycorrhizal Biofertilisers 1kg",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -9724,13 +9724,13 @@
   },
   {
    "sku": "SGL09",
-   "id": "psb-single-hero-1l",
-   "name": "PSB - Single Hero 1L",
+   "id": "psb-1l",
+   "name": "PSB 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "PSB",
@@ -9745,13 +9745,13 @@
   },
   {
    "sku": "SGL10",
-   "id": "kmb-single-hero-1l",
-   "name": "KMB - Single Hero 1L",
+   "id": "kmb-1l",
+   "name": "KMB 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "KMB",
@@ -9766,13 +9766,13 @@
   },
   {
    "sku": "SGL11",
-   "id": "azotobacter-single-hero-1l",
-   "name": "Azotobacter - Single Hero 1L",
+   "id": "azotobacter-1l",
+   "name": "Azotobacter 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Azotobacter",
@@ -9787,13 +9787,13 @@
   },
   {
    "sku": "SGL12",
-   "id": "azospirillum-single-hero-1l",
-   "name": "Azospirillum - Single Hero 1L",
+   "id": "azospirillum-1l",
+   "name": "Azospirillum 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Azospirillum",
@@ -9808,13 +9808,13 @@
   },
   {
    "sku": "SGL13",
-   "id": "acetobacter-single-hero-1l",
-   "name": "Acetobacter - Single Hero 1L",
+   "id": "acetobacter-1l",
+   "name": "Acetobacter 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Acetobacter",
@@ -9829,13 +9829,13 @@
   },
   {
    "sku": "SGL14",
-   "id": "zinc-solubilising-bacteria-single-hero-1l",
-   "name": "Zinc Solubilising Bacteria - Single Hero 1L",
+   "id": "zinc-solubilising-bacteria-1l",
+   "name": "Zinc Solubilising Bacteria 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Zinc Solubilising Bacteria",
@@ -9850,13 +9850,13 @@
   },
   {
    "sku": "SGL15",
-   "id": "mixture-of-seaweed-extract-and-algal-extract-liquid-single-hero-1l",
-   "name": "Mixture of seaweed extract and algal extract Liquid - Single Hero 1L",
+   "id": "mixture-of-seaweed-extract-and-algal-extract-liquid-1l",
+   "name": "Mixture of seaweed extract and algal extract Liquid 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -9871,13 +9871,13 @@
   },
   {
    "sku": "SGL16",
-   "id": "kappaphycus-alvarezii-and-sargassum-swartzii-1-1-liquid-single-hero-1l",
-   "name": "Kappaphycus alvarezii and Sargassum swartzii 1:1 Liquid - Single Hero 1L",
+   "id": "kappaphycus-alvarezii-and-sargassum-swartzii-1-1-liquid-1l",
+   "name": "Kappaphycus alvarezii and Sargassum swartzii 1:1 Liquid 1L",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Kappaphycus alvarezii and Sargassum swartzii 1:1 Liquid",
@@ -9892,13 +9892,13 @@
   },
   {
    "sku": "SGL17",
-   "id": "protein-hydrolysate-27-plant-source-powder-single-hero-1kg",
-   "name": "Protein hydrolysate 27% (Plant Source) Powder - Single Hero 1kg",
+   "id": "protein-hydrolysate-27-plant-source-powder-1kg",
+   "name": "Protein hydrolysate 27% (Plant Source) Powder 1kg",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Protein hydrolysate 27% (Plant Source) Powder",
@@ -9913,13 +9913,13 @@
   },
   {
    "sku": "SGL18",
-   "id": "mixture-of-humic-acid-and-seaweed-extract-granules-single-hero-1kg",
-   "name": "Mixture of Humic acid and Seaweed extract Granules - Single Hero 1kg",
+   "id": "mixture-of-humic-acid-and-seaweed-extract-granules-1kg",
+   "name": "Mixture of Humic acid and Seaweed extract Granules 1kg",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Single hero",
    "stage": "As per label",
-   "need": "Single-component hero vs all-in-one tonic bottles",
+   "need": "Single product",
    "components": [
     {
      "name": "Mixture of Humic acid and Seaweed extract Granules",
