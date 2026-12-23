@@ -337,7 +337,7 @@
    "crop_label": "Tomato",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -366,7 +366,7 @@
    "crop_label": "Pomegranate",
    "group": "Fruit",
    "stage": "Flowering / fruit set",
-   "need": "Flower drop worry, weak set (nutrition support only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -391,7 +391,7 @@
    "crop_label": "Grapes",
    "group": "Fruit",
    "stage": "Flowering / fruit set",
-   "need": "Flower drop worry, weak set (nutrition support only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -416,7 +416,7 @@
    "crop_label": "Soybean",
    "group": "Legume",
    "stage": "Flowering / pod set",
-   "need": "Flower drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -1783,8 +1783,8 @@
    "crop": "sugarcane",
    "crop_label": "Sugarcane",
    "group": "Existing catalogue",
-   "stage": "Sett treatment / root zone subject to label",
-   "need": "Sett treatment / root zone subject to label",
+   "stage": "Sett treatment / root zone as the label allows",
+   "need": "Sett treatment / root zone as the label allows",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -2106,8 +2106,8 @@
    "crop": "wheat",
    "crop_label": "Wheat",
    "group": "Existing catalogue",
-   "stage": "Seed / soil application subject to label",
-   "need": "Seed / soil application subject to label",
+   "stage": "Seed / soil application as the label allows",
+   "need": "Seed / soil application as the label allows",
    "components": [
     {
      "name": "Azotobacter",
@@ -2251,8 +2251,8 @@
    "crop": "paddy",
    "crop_label": "Paddy",
    "group": "Existing catalogue",
-   "stage": "Seedling / soil application subject to label",
-   "need": "Seedling / soil application subject to label",
+   "stage": "Seedling / soil application as the label allows",
+   "need": "Seedling / soil application as the label allows",
    "components": [
     {
      "name": "Azospirillum",
@@ -2396,8 +2396,8 @@
    "crop": "maize",
    "crop_label": "Maize",
    "group": "Existing catalogue",
-   "stage": "Seed / soil application subject to label",
-   "need": "Seed / soil application subject to label",
+   "stage": "Seed / soil application as the label allows",
+   "need": "Seed / soil application as the label allows",
    "components": [
     {
      "name": "Azotobacter",
@@ -3243,7 +3243,7 @@
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Existing catalogue",
-   "stage": "Soil application; confirm crop suitability",
+   "stage": "Soil application; ask us if it suits your crop",
    "need": "Soil application; ask us if it suits your crop",
    "components": [
     {
@@ -3306,7 +3306,7 @@
    "crop_label": "Banana",
    "group": "Fruit",
    "stage": "Flowering / fruit set",
-   "need": "Flower drop worry, weak set (nutrition support only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -3360,7 +3360,7 @@
    "crop_label": "Banana",
    "group": "Fruit",
    "stage": "Heat/drought stress",
-   "need": "Stress-slowed growth (no cure claim)",
+   "need": "Stress-slowed growth",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -3617,7 +3617,7 @@
    "crop_label": "Brinjal",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -3791,7 +3791,7 @@
    "crop_label": "Okra (Bhindi)",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -3965,7 +3965,7 @@
    "crop_label": "Cauliflower & Cabbage",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -4139,7 +4139,7 @@
    "crop_label": "Cucurbits (Cucumber/Gourd)",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -4313,7 +4313,7 @@
    "crop_label": "Watermelon & Muskmelon",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -4491,7 +4491,7 @@
    "crop_label": "Peas & Beans",
    "group": "Legume",
    "stage": "Flowering / pod set",
-   "need": "Flower drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -4657,7 +4657,7 @@
    "crop_label": "Garlic",
    "group": "Spice",
    "stage": "Maturity",
-   "need": "Market quality support (no aroma guarantee)",
+   "need": "Market quality support",
    "components": [
     {
      "name": "Humic and Fulvic Acid 76% Powder",
@@ -4802,7 +4802,7 @@
    "crop_label": "Turmeric",
    "group": "Spice",
    "stage": "Maturity",
-   "need": "Market quality support (no aroma guarantee)",
+   "need": "Market quality support",
    "components": [
     {
      "name": "Humic and Fulvic Acid 76% Powder",
@@ -4947,7 +4947,7 @@
    "crop_label": "Ginger",
    "group": "Spice",
    "stage": "Maturity",
-   "need": "Market quality support (no aroma guarantee)",
+   "need": "Market quality support",
    "components": [
     {
      "name": "Humic and Fulvic Acid 76% Powder",
@@ -5312,7 +5312,7 @@
    "crop_label": "Tur / Moong / Urad Pulses",
    "group": "Legume",
    "stage": "Flowering / pod set",
-   "need": "Flower drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -5449,7 +5449,7 @@
    "crop_label": "Chana (Gram)",
    "group": "Legume",
    "stage": "Flowering / pod set",
-   "need": "Flower drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -6001,7 +6001,7 @@
    "crop_label": "Papaya",
    "group": "Fruit",
    "stage": "Flowering / fruit set",
-   "need": "Flower drop worry, weak set (nutrition support only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -6084,7 +6084,7 @@
    "crop_label": "Papaya",
    "group": "Fruit",
    "stage": "Heat/drought stress",
-   "need": "Stress-slowed growth (no cure claim)",
+   "need": "Stress-slowed growth",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -6262,7 +6262,7 @@
    "crop_label": "Pomegranate",
    "group": "Fruit",
    "stage": "Heat/drought stress",
-   "need": "Stress-slowed growth (no cure claim)",
+   "need": "Stress-slowed growth",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -6382,7 +6382,7 @@
    "crop_label": "Guava",
    "group": "Fruit",
    "stage": "Flowering / fruit set",
-   "need": "Flower drop worry, weak set (nutrition support only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -6465,7 +6465,7 @@
    "crop_label": "Guava",
    "group": "Fruit",
    "stage": "Heat/drought stress",
-   "need": "Stress-slowed growth (no cure claim)",
+   "need": "Stress-slowed growth",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -6643,7 +6643,7 @@
    "crop_label": "Grapes",
    "group": "Fruit",
    "stage": "Heat/drought stress",
-   "need": "Stress-slowed growth (no cure claim)",
+   "need": "Stress-slowed growth",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -6763,7 +6763,7 @@
    "crop_label": "Apple",
    "group": "Fruit",
    "stage": "Flowering / fruit set",
-   "need": "Flower drop worry, weak set (nutrition support only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -6846,7 +6846,7 @@
    "crop_label": "Apple",
    "group": "Fruit",
    "stage": "Heat/drought stress",
-   "need": "Stress-slowed growth (no cure claim)",
+   "need": "Stress-slowed growth",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -7779,7 +7779,7 @@
    "crop_label": "Strawberry",
    "group": "Fruit",
    "stage": "Flowering / fruit set",
-   "need": "Flower drop worry, weak set (nutrition support only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -7862,7 +7862,7 @@
    "crop_label": "Strawberry",
    "group": "Fruit",
    "stage": "Heat/drought stress",
-   "need": "Stress-slowed growth (no cure claim)",
+   "need": "Stress-slowed growth",
    "components": [
     {
      "name": "Mixture of seaweed extract and algal extract Liquid",
@@ -7974,7 +7974,7 @@
    "crop_label": "Marigold & Floriculture",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -8148,7 +8148,7 @@
    "crop_label": "Leafy Vegetables",
    "group": "Vegetable",
    "stage": "Flowering / fruit set",
-   "need": "Flower/fruit drop worry (nutrition only)",
+   "need": "Nutrition support for flowering and setting",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -8747,13 +8747,13 @@
   },
   {
    "sku": "POTX03",
-   "id": "potato-seed-tuber-biology-kit-label-check",
-   "name": "Potato Seed-Tuber Biology Kit (Label Check)",
+   "id": "potato-seed-tuber-biology-kit",
+   "name": "Potato Seed-Tuber Biology Kit",
    "crop": "potato",
    "crop_label": "Potato",
    "group": "Vegetable",
-   "stage": "Seed tuber treatment*",
-   "need": "Seed treatment ONLY if label permits",
+   "stage": "Seed tuber treatment",
+   "need": "Seed treatment where the label allows",
    "components": [
     {
      "name": "PSB",
@@ -8992,13 +8992,13 @@
   },
   {
    "sku": "SGCX03",
-   "id": "sugarcane-sett-biology-kit-label-check",
-   "name": "Sugarcane Sett Biology Kit (Label Check)",
+   "id": "sugarcane-sett-biology-kit",
+   "name": "Sugarcane Sett Biology Kit",
    "crop": "sugarcane",
    "crop_label": "Sugarcane",
    "group": "Plantation",
-   "stage": "Sett treatment*",
-   "need": "Sett treatment ONLY if label permits",
+   "stage": "Sett treatment",
+   "need": "Sett treatment where the label allows",
    "components": [
     {
      "name": "Acetobacter",
@@ -9264,7 +9264,7 @@
    "crop_label": "Multi-crop",
    "group": "Universal",
    "stage": "Stress",
-   "need": "Post-cold recovery support (no cure claim)",
+   "need": "Post-cold recovery support",
    "components": [
     {
      "name": "Ascophyllum nodosum 7% Liquid",
@@ -9337,13 +9337,13 @@
   },
   {
    "sku": "UNIX07",
-   "id": "drip-fertigation-biology-kit-label-check",
-   "name": "Drip Fertigation Biology Kit (Label Check)",
+   "id": "drip-fertigation-biology-kit",
+   "name": "Drip Fertigation Biology Kit",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Universal",
-   "stage": "Drip fertigation*",
-   "need": "Drip-applied nutrition ONLY if label permits fertigation",
+   "stage": "Drip fertigation",
+   "need": "Drip-applied nutrition where the label allows fertigation",
    "components": [
     {
      "name": "Humic and Fulvic Acid 76% Powder",
@@ -9426,7 +9426,7 @@
    "crop_label": "Multi-crop",
    "group": "Universal",
    "stage": "Organic farm support",
-   "need": "Soil biology for organic-transition farms (certifier approval needed)",
+   "need": "Soil biology for organic-transition farms, check with your organic certifier first",
    "components": [
     {
      "name": "Mycorrhizal Biofertilisers",
@@ -9459,7 +9459,7 @@
    "crop_label": "Multi-crop",
    "group": "Universal",
    "stage": "Export-quality fruit",
-   "need": "Export/market grade fruit support (no grade guarantee)",
+   "need": "Export/market grade fruit support",
    "components": [
     {
      "name": "Kappaphycus alvarezii 9.5% Liquid",
@@ -9519,8 +9519,8 @@
   },
   {
    "sku": "UNIX13",
-   "id": "10-acre-farm-value-pack-split",
-   "name": "10-Acre Farm Value Pack (Split)",
+   "id": "10-acre-farm-value-pack-sent-in-parts",
+   "name": "10-Acre Farm Value Pack (Sent in Parts)",
    "crop": "all",
    "crop_label": "Multi-crop",
    "group": "Universal",

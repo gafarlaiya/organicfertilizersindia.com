@@ -53,7 +53,11 @@ FIX = [
     (r";?\s*gentle on leaves/flowers/fruit per owner note[^,;]*", ""), (r",?\s*split dispatch for expiry/cash-flow", ", sent in parts through the season"),
     (r"in 2-3 dispatches", "sent in 2 to 3 parts"), (r",?\s*split dispatch\b", ", sent in parts"), (r",\s*2-3 dispatches", ", sent in 2 to 3 parts"),
     (r"^(\d+) units split$", r"\1 units, sent in parts"), (r"10-acre planning, split", "10-acre pack, sent in parts"),
-    (r"confirm crop suitability", "ask us if it suits your crop"), (r"^Single-component hero vs all-in-one tonic bottles$", "Single product"),
+    (r"confirm crop suitability", "ask us if it suits your crop"),
+    (r"Flower(/fruit)? drop worry,?( weak set)?\s*\(nutrition( support)? only\)", "Nutrition support for flowering and setting"),
+    (r"\s*\((no cure claim|no aroma guarantee|no grade guarantee)\)", ""), (r"\s*\(Label Check\)", ""), (r"\s*\(Split\)", " (Sent in Parts)"),
+    (r"\bsubject to label\b", "as the label allows"), (r"\bONLY if label permits\b", "where the label allows"),
+    (r"\s*\(certifier approval needed\)", ", check with your organic certifier first"), (r"\*$", ""), (r"^Single-component hero vs all-in-one tonic bottles$", "Single product"),
 ]
 def tidy(s):
     s = s.strip()
@@ -94,7 +98,7 @@ def main(path):
         kit = {
             "sku": r["SKU"].strip(), "id": s, "name": name,
             "crop": crop, "crop_label": r["Crop"].replace(" (Later Wave)", "").strip(), "group": r["Crop_Group"].strip(),
-            "stage": r["Stage"].strip(), "need": clean_need(r["Problem_or_Need"]),
+            "stage": tidy(r["Stage"]), "need": clean_need(r["Problem_or_Need"]),
             "components": [{"name": c, "product": COMP.get(c)} for c in comps],
             "pack": tidy(clean_pack(r["Pack_Size"])), "price": price,
             "mrp": mrp if mrp and mrp > price else None,
