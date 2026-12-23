@@ -1,6 +1,9 @@
-# Organic Fertilizers India — D2C Store
+# Kisan Haat — D2C Store (kisanhaat.com)
 
-Plain HTML/CSS/JS storefront for organicfertilizersindia.com (Gujarat Bio Organics Pvt. Ltd.). No frameworks, no build step — upload and it runs.
+Plain HTML/CSS/JS storefront for kisanhaat.com (Gujarat Bio Organics Pvt. Ltd.). No frameworks.
+
+## Build pages
+After editing `data/products.json`, run `python3 tools/build_site.py`. It regenerates the home page, all-products page, cart, policies, one crawlable page per product (`product/<id>/`), one page per category (`category/<slug>/`), `sitemap.xml` and `robots.txt`. Policy text lives in `tools/policies_body.html`. Formulator / B2B-only grades are left out of the farmer store.
 
 ## Files
 - `index.html` — homepage

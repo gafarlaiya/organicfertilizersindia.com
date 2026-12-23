@@ -1,13 +1,14 @@
-/* Organic Fertilizers India — storefront logic (no frameworks)
+/* Kisan Haat — storefront logic (no frameworks)
    Data lives in data/products.json. Cart lives in localStorage.
    Checkout = WhatsApp order message now; Razorpay hook ready (see checkoutRazorpay). */
 
 const WA_FALLBACK = "919978791167";
 let DB = { store: {}, products: [] };
+const BASE = (document.body && document.body.dataset.base) || "";
 
 async function loadDB() {
   if (DB.products.length) return DB;
-  const res = await fetch("data/products.json");
+  const res = await fetch(BASE + "data/products.json");
   DB = await res.json();
   return DB;
 }
@@ -47,14 +48,14 @@ function productCard(p) {
   const priceLine = mp !== null ? `From <b>${inr(mp)}</b>` : `<b>Price on WhatsApp</b>`;
   return `
   <div class="card" data-cat="${p.category}" data-form="${p.form}">
-    <a href="product.html?id=${p.id}">
+    <a href="${BASE}product/${p.id}/">
       <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : p.icon}</div>
     </a>
     <div class="body">
       <span class="tag">${p.cat_label || (p.category === "biofertilizer" ? "Biofertilizer" : "Biostimulant")} · ${p.form}</span>
-      <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
+      <h3><a href="${BASE}product/${p.id}/">${p.name}</a></h3>
       <div class="from">${priceLine}</div>
-      <a class="btn btn-green" href="product.html?id=${p.id}">View &amp; Buy</a>
+      <a class="btn btn-green" href="${BASE}product/${p.id}/">View &amp; Buy</a>
     </div>
   </div>`;
 }
@@ -82,29 +83,17 @@ function applyFilter(btn, value) {
 let CURRENT = { p: null, pack: null, qty: 1 };
 
 async function renderProduct() {
-  const wrap = document.getElementById("pwrap");
-  if (!wrap) return;
+  const box = document.getElementById("buybox");
+  if (!box) return;
   const db = await loadDB();
-  const p = db.products.find(x => x.id === qs("id")) || db.products[0];
+  const pid = document.body.dataset.pid || qs("id");
+  const p = db.products.find(x => x.id === pid);
+  if (!p) { box.innerHTML = ""; return; }
   CURRENT.p = p;
   const packs = Object.keys(p.packs);
   CURRENT.pack = packs[0];
   CURRENT.qty = 1;
-  document.title = p.name + " — " + (db.store.brand || "Organic Fertilizers India");
-
-  const applyBlock = (p.apply && p.apply.length)
-    ? `<p style="margin-top:14px"><b>How to apply:</b></p>
-       <ul class="benefits">${p.apply.map(a => `<li>${a}</li>`).join("")}</ul>` : "";
-  const mixBlock = p.mixing ? `<p style="margin-top:10px"><b>Mixing note:</b> ${p.mixing}</p>` : "";
-  const specsLink = p.specs_url
-    ? `<p style="margin-top:10px"><a href="${p.specs_url}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Full technical specifications →</a></p>` : "";
-
-  wrap.innerHTML = `
-    <div class="pimg">${p.image ? `<img src="${p.image}" alt="${p.name}"><span class="img-note">Illustrative image</span>` : p.icon}</div>
-    <div class="pinfo">
-      <span class="tag">${p.cat_label || ""} · ${p.category === "biofertilizer" ? "Biofertilizer" : "Biostimulant"} · ${p.form}</span>
-      <h1>${p.name}</h1>
-      <p>${p.desc || ""}</p>
+  box.innerHTML = `
       <div class="price" id="price"></div>
       <div><b>Select pack:</b></div>
       <div class="packs" id="packs">
@@ -115,19 +104,23 @@ async function renderProduct() {
         <button onclick="chQty(-1)">−</button><span id="qty">1</span><button onclick="chQty(1)">+</button>
       </div>
       <div class="pactions">
-        <button class="btn btn-accent" onclick="addToCart()">Add to Cart</button>
+        <button class="btn btn-accent" onclick="addToCart()">Add to cart</button>
         <button class="btn btn-wa" onclick="buyNowWA()">Order on WhatsApp</button>
-      </div>
-      <ul class="benefits">${(p.benefits || []).map(b => `<li>${b}</li>`).join("")}</ul>
-      ${applyBlock}
-      ${mixBlock}
-      <p style="margin-top:10px"><b>Dose:</b> ${p.dose || "As per label — ask on WhatsApp for your crop."}</p>
-      <div class="crops">${(p.crops || []).map(c => `<span>${c}</span>`).join("")}</div>
-      ${specsLink}
-      <div class="note">Results vary by farm, soil and season. Experiences shared on this site are individual farmer reports, not product guarantees. Always follow label directions.</div>
-    </div>`;
+      </div>`;
   paintPrice();
   updateCartCount();
+}
+
+/* fill "From ₹x" on static product cards once prices are in products.json */
+async function paintCardPrices() {
+  const els = document.querySelectorAll("[data-from]");
+  if (!els.length) return;
+  const db = await loadDB();
+  els.forEach(el => {
+    const p = db.products.find(x => x.id === el.dataset.from);
+    const mp = p ? minPrice(p) : null;
+    if (mp !== null) el.innerHTML = `From <b>${inr(mp)}</b>`;
+  });
 }
 
 function paintPrice() {
@@ -162,7 +155,7 @@ function addToCart() {
   else c.push({ key, id: CURRENT.p.id, name: CURRENT.p.name, pack: CURRENT.pack,
                 price: v.price, qty: CURRENT.qty });
   cartSet(c);
-  location.href = "cart.html";
+  location.href = BASE + "cart.html";
 }
 function buyNowWA() {
   const p = CURRENT.p, v = packVal(p.packs[CURRENT.pack]);
@@ -178,7 +171,7 @@ async function renderCart() {
   await loadDB();
   const c = cartGet();
   if (!c.length) {
-    box.innerHTML = `<p style="text-align:center;padding:40px 0">Your cart is empty. <a href="products.html" style="color:var(--green);font-weight:700">Browse products →</a></p>`;
+    box.innerHTML = `<p style="text-align:center;padding:40px 0">Your cart is empty. <a href="${BASE}products.html" style="color:var(--green);font-weight:700">Browse products →</a></p>`;
     updateCartCount(); return;
   }
   let total = 0, unknown = false;
@@ -218,7 +211,7 @@ function checkoutWA() {
     if (line) total += line;
     return `• ${i.name} — ${i.pack} × ${i.qty}` + (line ? ` = ${inr(line)}` : " (send price)");
   });
-  waOrder(`Namaste 🙏 My order from OrganicFertilizersIndia.com:\n${lines.join("\n")}\n\nItems total: ${inr(total)}\nName: \nAddress & PIN: \nPlease confirm final amount with delivery.`);
+  waOrder(`Namaste 🙏 My order from KisanHaat.com:\n${lines.join("\n")}\n\nItems total: ${inr(total)}\nName: \nAddress & PIN: \nPlease confirm final amount with delivery.`);
 }
 
 /* Razorpay goes live later: replace this with Razorpay Checkout (your key) or a Payment Button. */
@@ -233,8 +226,7 @@ function waOrder(text) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderCatalog("catalog");
-  renderCatalog("featured", 4);
+  paintCardPrices();
   renderProduct();
   renderCart();
   updateCartCount();

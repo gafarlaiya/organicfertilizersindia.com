@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /cart.html
+Disallow: /tools/
+Sitemap: https://kisanhaat.com/sitemap.xml

@@ -1,14 +1,15 @@
 {
  "_readme": "MASTER PRODUCT FILE — edit this file only to add/change products. No code changes needed. Fields: id (unique, lowercase, hyphens), name, category ('biostimulant' or 'biofertilizer'), form ('liquid' or 'solid'), icon (emoji until real photos), image (optional path like assets/img/humic-5l.jpg — overrides icon), short (one-line benefit), desc (2-3 sentences), benefits (list), crops (list), dose, packs ({size: price in INR, or null = 'Ask on WhatsApp'}). Liquid sizes: 250ml/500ml/1L/5L. Solid sizes: 500g/1kg/2kg/4kg/8kg/25kg. Set sample:true on placeholder entries; remove when real data is in.",
  "store": {
-  "brand": "Organic Fertilizers India",
-  "tagline": "Factory-direct biostimulants & biofertilizers by Gujarat Bio Organics — since 2006",
+  "brand": "Kisan Haat",
+  "tagline": "Factory-direct biostimulants and biofertilisers by Gujarat Bio Organics, since 2006",
   "whatsapp": "919978791167",
   "phone": "+91 99787 91167",
-  "email": "orders@organicfertilizersindia.com",
+  "email": "sales@gujaratbio.com",
   "address": "Gujarat Bio Organics Pvt. Ltd., Bhavnagar, Gujarat, India",
   "shipping_note": "Pan-India delivery. Shipping calculated on WhatsApp confirmation.",
-  "payment_note": "Pay securely online (Razorpay) or confirm your order on WhatsApp."
+  "payment_note": "Pay securely online (Razorpay) or confirm your order on WhatsApp.",
+  "site": "kisanhaat.com"
  },
  "products": [
   {
