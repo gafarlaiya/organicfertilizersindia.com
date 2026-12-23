@@ -109,7 +109,7 @@ def page(title, desc, body, base, canonical, extra_head="", pid=""):
     <a href="{base}index.html" class="brand">{e(BRAND)}<small>by Gujarat Bio Organics Pvt. Ltd.</small></a>
     <nav class="nav-links">
       <a href="{base}products.html">Shop</a>
-      <a href="{base}crops/mango/">Crop guides</a>
+      <a href="{base}crops/">Crop guides</a>
       <a href="{base}dose-calculator/">Dose calculator</a>
       <a href="{base}about/">About</a>
       <a href="{base}cart.html" class="cart-btn">Cart <span class="cart-count">0</span></a>
@@ -135,7 +135,7 @@ def page(title, desc, body, base, canonical, extra_head="", pid=""):
         <a href="{base}policies.html">Shipping and returns</a>
         <a href="{base}policies.html#privacy">Privacy and terms</a>
         <a href="{base}about/">About Kisan Haat</a>
-        <a href="{base}crops/mango/">Mango guides</a>
+        <a href="{base}crops/">Crop guides</a>
       </div>
     </div>
     <div class="fine">© Gujarat Bio Organics Pvt. Ltd. Results depend on crop, soil and season. Farmer experiences on this site are individual reports, not guarantees. Always follow label directions.</div>
@@ -244,8 +244,7 @@ for slug, name, f, intro in CATS:
 
 
 # ---------- crop pillar + guides ----------
-CROPS = {"mango": ("Mango", "Mango farming guide: from harvest to flowering and fruit set",
-                   "Practical mango farming guides for Indian growers: shoot maturity, irrigation, nutrition, flowering, hoppers, powdery mildew and fruit drop.")}
+CROPS = {c["id"]: (c["name"], c["title"], c["desc"]) for c in _load("crops.json", "crops")}
 def guide_links(crop, stage, base):
     return "".join(f'<li><a href="{base}guides/{g["slug"]}/">{e(g["title"])}</a><span>{e(g["desc"])}</span></li>'
                    for g in GUIDES if g["crop"] == crop and g["stage"] == stage)
@@ -264,6 +263,14 @@ for crop, (cname, ctitle, cdesc) in CROPS.items():
           jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": ctitle, "description": cdesc,
                   "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"{SITE}/guides/{g['slug']}/"} for g in GUIDES if g["crop"] == crop]})))
 
+# crop guides index
+base = "../"
+tiles = "".join(f'<li><a href="{base}crops/{cid}/">{e(cname)}</a><span>{e(cdesc)}</span></li>' for cid, (cname, _t, cdesc) in CROPS.items())
+write("crops/index.html", page(f"Crop guides for Indian farmers | {BRAND}",
+      "Practical farming guides by crop and stage: mango, sugarcane, potato, banana, apple, cotton and citrus.",
+      f'<section><div class="container article"><nav class="crumbs"><a href="{base}index.html">Home</a> › Crop guides</nav><h1>Crop guides</h1><p class="lead">Practical guides for each stage of the crop, written by the Gujarat Bio Organics crop team. Pick your crop.</p><ul class="guide-links">{tiles}</ul></div></section>',
+      base, "/crops/", jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Crop guides"})))
+
 for g in GUIDES:
     base = "../../"
     cname = CROPS[g["crop"]][0]
@@ -275,7 +282,7 @@ for g in GUIDES:
   <h1>{e(g['title'])}</h1>
   <p class="byline">Kisan Haat crop team, Gujarat Bio Organics · {e(g['date'])}</p>
   {body}
-  <div class="ask"><b>Have a question about your orchard?</b><p>Send your crop, stage and a photo on WhatsApp.</p>
+  <div class="ask"><b>Have a question about your crop?</b><p>Send your crop, stage and a photo on WhatsApp.</p>
   <a class="btn btn-wa" href="https://wa.me/{WA}?text={e('Namaste 🙏 I read: ' + g['title'])}">Ask on WhatsApp</a></div>
   <h2>More {e(cname.lower())} guides</h2>
   <ul class="guide-links">{''.join(f'<li><a href="{base}guides/{x["slug"]}/">{e(x["title"])}</a></li>' for x in sibs)}</ul>
@@ -391,8 +398,9 @@ home = f"""
   <div class="container">
     <h2 class="sec-title">Mango flowering season guides</h2>
     <p class="sec-sub">Free, practical steps from our crop team for the weeks before and during flowering.</p>
-    <ul class="guide-links">""" + "".join(f'<li><a href="guides/{g["slug"]}/">{e(g["title"])}</a><span>{e(g["desc"])}</span></li>' for g in GUIDES[:4]) + f"""</ul>
-    <p style="text-align:center;margin-top:20px"><a class="btn btn-green" href="crops/mango/">All mango guides</a> <a class="btn btn-accent" href="dose-calculator/">Dose calculator</a></p>
+    <ul class="guide-links">""" + "".join(f'<li><a href="guides/{g["slug"]}/">{e(g["title"])}</a><span>{e(g["desc"])}</span></li>' for g in [x for x in GUIDES if x["crop"] == "mango"][:4]) + f"""</ul>
+    <p style="text-align:center;margin-top:18px">""" + " ".join(f'<a class="chip" href="crops/{cid}/">{e(v[0])}</a>' for cid, v in CROPS.items()) + f"""</p>
+    <p style="text-align:center;margin-top:14px"><a class="btn btn-green" href="crops/">All crop guides</a> <a class="btn btn-accent" href="dose-calculator/">Dose calculator</a></p>
   </div>
 </section>
 
@@ -445,7 +453,7 @@ write("product.html", """<!doctype html><meta charset="utf-8"><title>Redirecting
 <p><a href="products.html">All products</a></p>""")
 
 # ---------- sitemap + robots ----------
-urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/"] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/kits/{k['id']}/" for k in COMBOS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
+urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/", "/crops/"] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/kits/{k['id']}/" for k in COMBOS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nDisallow: /cart.html\nDisallow: /tools/*.py\nDisallow: /tools/policies_body.html\nDisallow: /content/\nSitemap: {SITE}/sitemap.xml\n")

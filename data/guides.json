@@ -48,6 +48,150 @@
    "desc": "Why mango flowers and small fruits drop, which drop is normal, and what growers do to reduce heavy drop.",
    "stage": "fruit-set",
    "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-planting-sugarcane",
+   "crop": "sugarcane",
+   "title": "7 things to do before planting sugarcane",
+   "desc": "Seven steps before planting sugarcane: soil test, deep ploughing, organic matter, healthy setts, sett treatment, wide rows and irrigation.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "sugarcane-yield-falling-on-old-fields",
+   "crop": "sugarcane",
+   "title": "Why sugarcane yields fall on old fields, and how growers rebuild the soil",
+   "desc": "Why yields drop on fields under sugarcane for many years, and how growers bring the soil back with trash mulching, press mud, green manure and biofertilisers.",
+   "stage": "soil",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-in-sugarcane-ratoon",
+   "crop": "sugarcane",
+   "title": "5 mistakes to avoid in a sugarcane ratoon crop",
+   "desc": "Five common mistakes that make a sugarcane ratoon yield less than the plant crop, and what to do instead.",
+   "stage": "ratoon",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-potato-sowing",
+   "crop": "potato",
+   "title": "7 things to do before potato sowing",
+   "desc": "Seven steps before sowing potato: good seed, sprouting, seed cutting and treatment, seedbed, organic matter, ridges and basal feeding.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-potato-tuber-bulking",
+   "crop": "potato",
+   "title": "5 mistakes to avoid during potato tuber bulking",
+   "desc": "Five mistakes during tuber bulking that cost potato size and quality: uneven irrigation, late earthing up, late nitrogen, blight weather and haulm cutting.",
+   "stage": "bulking",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "late-blight-in-potato",
+   "crop": "potato",
+   "title": "Late blight in potato: how to spot it early",
+   "desc": "When late blight strikes potato, how to recognise it on leaves, stems and tubers, and what growers do.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-in-the-first-3-months-after-planting-banana",
+   "crop": "banana",
+   "title": "7 things to do in the first 3 months after planting banana",
+   "desc": "Seven steps that help young banana plants establish: healthy plants, gap filling, water, feeding, weeds, desuckering and weekly checks.",
+   "stage": "planting",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-at-banana-bunch-stage",
+   "crop": "banana",
+   "title": "5 mistakes to avoid at banana bunch stage",
+   "desc": "Five mistakes from shooting to harvest that cost banana bunch weight and finger quality.",
+   "stage": "bunch",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "sigatoka-and-panama-wilt-in-banana",
+   "crop": "banana",
+   "title": "Sigatoka leaf spot and Panama wilt in banana: what to watch for",
+   "desc": "How to recognise Sigatoka leaf spot and Panama (Fusarium) wilt in banana, and what growers do about each.",
+   "stage": "disease",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-in-the-apple-orchard-during-winter",
+   "crop": "apple",
+   "title": "7 things to do in the apple orchard during winter",
+   "desc": "Seven winter jobs for apple growers: pruning, cut protection, cankers, orchard cleaning, basins, collar checks and pollination planning.",
+   "stage": "dormancy",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-at-apple-flowering",
+   "crop": "apple",
+   "title": "5 mistakes to avoid at apple flowering",
+   "desc": "Five mistakes at apple flowering that cost fruit set: bloom sprays, pollinizers, bees, frost and spring nitrogen.",
+   "stage": "flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "apple-tree-dying-collar-rot-and-root-rot",
+   "crop": "apple",
+   "title": "Why apple trees die: collar rot and root rot",
+   "desc": "Signs of collar rot and root rot in apple trees, why they happen and how growers prevent tree loss.",
+   "stage": "tree-health",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-cotton-sowing",
+   "crop": "cotton",
+   "title": "7 things to do before cotton sowing",
+   "desc": "Seven steps before sowing cotton: stalk destruction, ploughing, organic matter, seed choice, timing, spacing and refuge, and seed treatment.",
+   "stage": "sowing",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-cotton-flowering-and-boll-formation",
+   "crop": "cotton",
+   "title": "5 mistakes to avoid during cotton flowering and boll formation",
+   "desc": "Five mistakes that cause square and boll shedding in cotton, and what to do instead.",
+   "stage": "flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "pink-bollworm-in-cotton",
+   "crop": "cotton",
+   "title": "Pink bollworm in cotton: how to spot it early",
+   "desc": "How to spot pink bollworm in cotton with rosette flowers, pheromone traps and boll checks, and what growers do.",
+   "stage": "pests",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "7-things-to-do-before-ambia-bahar-in-citrus",
+   "crop": "citrus",
+   "title": "7 things to do before ambia bahar in citrus",
+   "desc": "Seven steps for mandarin and sweet orange growers before ambia bahar flowering: rest, pruning, cleaning, manure, breaking the rest, pest watch and nutrition.",
+   "stage": "before-flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-citrus-fruit-drop",
+   "crop": "citrus",
+   "title": "5 mistakes to avoid during citrus fruit drop",
+   "desc": "Five mistakes that make citrus fruit drop worse: irregular watering, waterlogging, micronutrients, fruit flies and over-cropping.",
+   "stage": "fruit-set",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "citrus-decline-why-orange-trees-dry-up",
+   "crop": "citrus",
+   "title": "Citrus decline: why orange trees dry up",
+   "desc": "Common causes of citrus decline, from Phytophthora and poor drainage to nutrient shortage and greening, and what growers do.",
+   "stage": "tree-health",
+   "date": "2026-12-23"
   }
  ]
 }

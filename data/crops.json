@@ -1,0 +1,47 @@
+{
+ "_readme": "Crop pillar pages. Body in content/crops/<id>.html. Guides link in by {{links:<stage>}}.",
+ "crops": [
+  {
+   "id": "mango",
+   "name": "Mango",
+   "title": "Mango farming guide: from harvest to flowering and fruit set",
+   "desc": "Practical mango farming guides for Indian growers: shoot maturity, irrigation, nutrition, flowering, hoppers, powdery mildew and fruit drop."
+  },
+  {
+   "id": "sugarcane",
+   "name": "Sugarcane",
+   "title": "Sugarcane farming guide: planting, soil health and ratoon",
+   "desc": "Practical sugarcane guides for Indian growers: planting, rebuilding tired soil and getting a good ratoon crop."
+  },
+  {
+   "id": "potato",
+   "name": "Potato",
+   "title": "Potato farming guide: sowing, tuber bulking and late blight",
+   "desc": "Practical potato guides for Indian growers: seed and sowing, tuber bulking and spotting late blight early."
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "title": "Banana farming guide: planting, bunch care and disease",
+   "desc": "Practical banana guides for Indian growers: the first three months, bunch care, Sigatoka and Panama wilt."
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "title": "Apple farming guide: winter care, flowering and tree health",
+   "desc": "Practical apple guides for growers in Himachal Pradesh, Jammu and Kashmir and Uttarakhand: winter jobs, flowering and preventing tree loss."
+  },
+  {
+   "id": "cotton",
+   "name": "Cotton",
+   "title": "Cotton farming guide: sowing, flowering and pink bollworm",
+   "desc": "Practical cotton guides for Indian growers: sowing, flowering and boll formation, and pink bollworm."
+  },
+  {
+   "id": "citrus",
+   "name": "Citrus",
+   "title": "Citrus farming guide: bahar, fruit drop and citrus decline",
+   "desc": "Practical guides for mandarin, sweet orange, kinnow and lime growers: ambia bahar, fruit drop and citrus decline."
+  }
+ ]
+}
