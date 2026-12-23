@@ -13,6 +13,13 @@ async function loadDB() {
   return DB;
 }
 
+/* ---------- tracking (fires only if GA4 / Meta pixel were set in data/site.json) ---------- */
+function track(name, params) {
+  try { if (window.gtag) gtag("event", name, params || {}); } catch (e) {}
+  const fb = { view_item: "ViewContent", add_to_cart: "AddToCart", begin_checkout: "InitiateCheckout", generate_lead: "Lead" }[name];
+  try { if (window.fbq && fb) fbq("track", fb, params || {}); } catch (e) {}
+}
+
 /* ---------- helpers ---------- */
 const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 function qs(name) { return new URLSearchParams(location.search).get(name); }
@@ -109,6 +116,25 @@ async function renderProduct() {
       </div>`;
   paintPrice();
   updateCartCount();
+  track("view_item", { items: [{ item_id: p.id, item_name: p.name }] });
+}
+
+/* add several packs at once (calculator, kits) */
+async function addItems(list) {
+  const db = await loadDB();
+  const c = cartGet();
+  list.forEach(it => {
+    const p = db.products.find(x => x.id === it.id);
+    if (!p || !it.qty) return;
+    const v = packVal(p.packs[it.pack]);
+    const key = p.id + "|" + it.pack;
+    const found = c.find(i => i.key === key);
+    if (found) found.qty += it.qty;
+    else c.push({ key, id: p.id, name: p.name, pack: it.pack, price: v.price, qty: it.qty });
+  });
+  cartSet(c);
+  track("add_to_cart", { items: list.map(i => ({ item_id: i.id, item_variant: i.pack, quantity: i.qty })) });
+  location.href = BASE + "cart.html";
 }
 
 /* fill "From ₹x" on static product cards once prices are in products.json */
@@ -155,9 +181,11 @@ function addToCart() {
   else c.push({ key, id: CURRENT.p.id, name: CURRENT.p.name, pack: CURRENT.pack,
                 price: v.price, qty: CURRENT.qty });
   cartSet(c);
+  track("add_to_cart", { items: [{ item_id: CURRENT.p.id, item_variant: CURRENT.pack, quantity: CURRENT.qty }] });
   location.href = BASE + "cart.html";
 }
 function buyNowWA() {
+  track("begin_checkout", { items: [{ item_id: CURRENT.p.id, item_variant: CURRENT.pack, quantity: CURRENT.qty }] });
   const p = CURRENT.p, v = packVal(p.packs[CURRENT.pack]);
   waOrder(`Namaste 🙏 I want to order:\n• ${p.name} — ${CURRENT.pack} × ${CURRENT.qty}` +
     (v.price !== null ? ` (${inr(v.price)} each)` : " (please send price)") +
@@ -205,6 +233,7 @@ function cRm(i) { const c = cartGet(); c.splice(i, 1); cartSet(c); renderCart();
 
 function checkoutWA() {
   const c = cartGet();
+  track("begin_checkout", { items: c.map(i => ({ item_id: i.id, item_variant: i.pack, quantity: i.qty })) });
   let total = 0;
   const lines = c.map(i => {
     const line = i.price !== null ? i.price * i.qty : null;
@@ -216,7 +245,8 @@ function checkoutWA() {
 
 /* Razorpay goes live later: replace this with Razorpay Checkout (your key) or a Payment Button. */
 function checkoutRazorpay() {
-  alert("Online payment is being activated. For now, confirm your order on WhatsApp — we will send you a secure Razorpay payment link.");
+  const box = document.getElementById("cartbox");
+  if (box && !document.getElementById("paynote")) box.insertAdjacentHTML("beforeend", '<div class="note" id="paynote">Online payment is being switched on. For now, confirm your order on WhatsApp and we will send you a secure payment link.</div>');
   checkoutWA();
 }
 

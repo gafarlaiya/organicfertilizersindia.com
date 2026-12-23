@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fertiliser dose and pack calculator | Kisan Haat</title>
+<meta name="description" content="Work out how much biostimulant or biofertiliser you need for your pump size, number of pumps or acres, and which packs to buy.">
+<link rel="canonical" href="https://kisanhaat.com/dose-calculator/">
+<meta property="og:title" content="Fertiliser dose and pack calculator | Kisan Haat">
+<meta property="og:description" content="Work out how much biostimulant or biofertiliser you need for your pump size, number of pumps or acres, and which packs to buy.">
+<meta property="og:url" content="https://kisanhaat.com/dose-calculator/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dose and pack calculator", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
+<body data-base="../" data-pid="">
+
+<header>
+  <div class="topbar">Pan-India delivery · Factory-direct from Gujarat Bio Organics · Since 2006</div>
+  <div class="nav">
+    <a href="../index.html" class="brand">Kisan Haat<small>by Gujarat Bio Organics Pvt. Ltd.</small></a>
+    <nav class="nav-links">
+      <a href="../products.html">Shop</a>
+      <a href="../crops/mango/">Crop guides</a>
+      <a href="../dose-calculator/">Dose calculator</a>
+      <a href="../about/">About</a>
+      <a href="../cart.html" class="cart-btn">Cart <span class="cart-count">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<section><div class="container article">
+  <nav class="crumbs"><a href="../index.html">Home</a> › Dose calculator</nav>
+  <h1>Dose and pack calculator</h1>
+  <p class="lead">Enter the dose from the label and the size of your job. The calculator works out the total quantity and the packs to buy, and puts them in your cart.</p>
+  <div class="calc">
+    <div class="tabs"><button class="chip active" data-mode="spray" type="button">Spray or drench (per pump)</button><button class="chip" data-mode="soil" type="button">Soil or basal (per acre)</button></div>
+    <label>Product<select id="c-product"></select></label>
+    <div class="m-spray">
+      <label>Pump or tank size<select id="c-pump"><option value="15">15 L pump</option><option value="16">16 L pump</option><option value="20">20 L pump</option><option value="200">200 L drum</option><option value="1000">1000 L tank</option></select></label>
+      <label>Dose per pump or tank, from the label (ml)<input id="c-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 30"></label>
+      <label>Number of pumps or tanks you will spray<input id="c-count" type="number" inputmode="numeric" min="0" step="1" placeholder="for example 20"></label>
+      <label>Number of sprays this season<input id="c-rounds" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+    </div>
+    <div class="m-soil" hidden>
+      <label>Dose per acre, from the label (kg or litre)<input id="c-acre-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 4"></label>
+      <label>Area (acres)<input id="c-acres" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 2.5"></label>
+      <label>Number of applications this season<input id="c-apps" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+    </div>
+    <div id="c-result" class="result" aria-live="polite"><p>Fill in the dose and size of your job to see what to buy.</p></div>
+  </div>
+  <div class="note">Always use the dose on the product label or the one our team gives you for your crop. If you are not sure of the dose, ask on WhatsApp before you buy.</div>
+</div></section>
+<script src="../js/calculator.js"></script>
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>Kisan Haat</h4>
+        <p style="font-size:.85rem;opacity:.85">The farmer store of Gujarat Bio Organics Pvt. Ltd., Bhavnagar, Gujarat. We have made organic fertilisers, biostimulants and biofertilisers in our own plant since 2006.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="../category/humic-fulvic-acid/">Humic and fulvic acid</a><a href="../category/seaweed-extract/">Seaweed extract</a><a href="../category/amino-acid-protein-hydrolysate/">Amino acid and protein hydrolysate</a><a href="../category/blended-biostimulants/">Blended biostimulants</a><a href="../category/botanical-extracts/">Botanical extracts</a><a href="../category/biofertilisers/">Biofertilisers</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="https://wa.me/919978791167">WhatsApp: +91 99787 91167</a>
+        <a href="tel:+919978791167">Call us</a>
+        <a href="../policies.html">Shipping and returns</a>
+        <a href="../policies.html#privacy">Privacy and terms</a>
+        <a href="../about/">About Kisan Haat</a>
+        <a href="../crops/mango/">Mango guides</a>
+      </div>
+    </div>
+    <div class="fine">© Gujarat Bio Organics Pvt. Ltd. Results depend on crop, soil and season. Farmer experiences on this site are individual reports, not guarantees. Always follow label directions.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919978791167?text=Namaste%20%F0%9F%99%8F" aria-label="WhatsApp">💬</a>
+<script src="../js/store.js"></script>
+</body>
+</html>

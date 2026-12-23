@@ -1,0 +1,4 @@
+{
+ "_readme": "Crop kits and combos. Fill and run tools/build_site.py. Each kit: id, name, crop, stage, desc, items [{product: product id, pack: '1L', qty: 1}], price (kit price in INR or null), mrp (optional). A kit page appears only when it has items.",
+ "combos": []
+}

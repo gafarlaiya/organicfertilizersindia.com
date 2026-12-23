@@ -1,0 +1,4 @@
+{
+ "_readme": "Field videos. Each: id, title, crop, stage, src (MP4 URL, e.g. on Cloudflare R2), poster (JPG URL), duration, date, products [product ids], farmer_story (story id, optional). Pages appear only when there are entries.",
+ "videos": []
+}

@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /cart.html
-Disallow: /tools/
+Disallow: /tools/*.py
+Disallow: /tools/policies_body.html
+Disallow: /content/
 Sitemap: https://kisanhaat.com/sitemap.xml

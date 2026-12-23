@@ -1,0 +1,4 @@
+{
+ "_readme": "Farmer stories. Each: id, farmer_name, village, district, state, crop, season, date, quote (the farmer's own words), story (what they did), products [product ids], video (video id, optional), photo (URL), consent (must be true: farmer agreed to name and photo being shown). A story is published only when consent is true. Present results as the farmer's own experience, never as a promise.",
+ "stories": []
+}

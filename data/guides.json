@@ -1,0 +1,53 @@
+{
+ "_readme": "Guides. Each body lives in content/guides/<slug>.html. stage groups them on the crop page.",
+ "guides": [
+  {
+   "slug": "7-things-to-do-before-mango-flowering",
+   "crop": "mango",
+   "title": "7 things to do before mango flowering",
+   "desc": "Seven steps that help mango trees flower evenly and keep panicles healthy: shoot maturity, irrigation, nitrogen, orchard cleaning, hopper scouting, mildew watch and spray timing.",
+   "stage": "before-flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "irrigation-and-nutrition-before-mango-flowering",
+   "crop": "mango",
+   "title": "Irrigation and nutrition before mango flowering",
+   "desc": "How mango growers manage water and feeding from harvest to flowering and fruit set, stage by stage.",
+   "stage": "before-flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mistakes-to-avoid-during-mango-flowering",
+   "crop": "mango",
+   "title": "5 mistakes to avoid during mango flowering",
+   "desc": "Five common mistakes during mango flowering that cost flowers and fruit set, and what to do instead.",
+   "stage": "flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mango-hoppers-and-powdery-mildew",
+   "crop": "mango",
+   "title": "Mango hoppers and powdery mildew at flowering: how to spot them early",
+   "desc": "How to scout for mango hoppers, powdery mildew and anthracnose on panicles, and when to act.",
+   "stage": "flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "how-to-spray-seaweed-and-amino-acids-on-mango",
+   "crop": "mango",
+   "title": "How to spray seaweed extract and amino acids on mango",
+   "desc": "When and how mango growers spray seaweed extract and amino acids: timing, mixing, spraying and how much to buy.",
+   "stage": "flowering",
+   "date": "2026-12-23"
+  },
+  {
+   "slug": "mango-flower-and-fruit-drop",
+   "crop": "mango",
+   "title": "Mango flower and fruit drop: what is normal and what to do",
+   "desc": "Why mango flowers and small fruits drop, which drop is normal, and what growers do to reduce heavy drop.",
+   "stage": "fruit-set",
+   "date": "2026-12-23"
+  }
+ ]
+}

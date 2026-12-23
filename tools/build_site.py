@@ -15,6 +15,19 @@ STORE = DATA["store"]
 WA = STORE.get("whatsapp", "919978791167")
 BRAND = STORE.get("brand", "Kisan Haat")
 
+def _load(name, key):
+    path = os.path.join(ROOT, "data", name)
+    return json.load(open(path, encoding="utf-8")).get(key, []) if os.path.exists(path) else []
+GUIDES = _load("guides.json", "guides")
+COMBOS = [c for c in _load("combos.json", "combos") if c.get("items")]
+VIDEOS = _load("videos.json", "videos")
+STORIES = [x for x in _load("stories.json", "stories") if x.get("consent") is True]
+SITECFG = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "site.json")) else {}
+
+def content(rel, base):
+    t = open(os.path.join(ROOT, "content", rel), encoding="utf-8").read()
+    return t.replace("{{base}}", base)
+
 # Farmer store shows only products marked good for farmers; formulator grades stay on the B2B site.
 PRODUCTS = [p for p in DATA["products"] if p.get("d2c_fit") != "Formulator / B2B only"]
 
@@ -55,6 +68,24 @@ def cat_of(p):
 
 e = html.escape
 
+def track_head():
+    """GA4 and Meta pixel load only when their IDs are set in data/site.json."""
+    out = ""
+    v = SITECFG.get("google_site_verification")
+    if v:
+        out += f'<meta name="google-site-verification" content="{e(v)}">\n'
+    ga = SITECFG.get("ga4_id")
+    if ga:
+        out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={e(ga)}"></script>\n'
+                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{e(ga)}');</script>\n")
+    px = SITECFG.get("meta_pixel_id")
+    if px:
+        out += ("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+                "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
+                "s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+                f"fbq('init','{e(px)}');fbq('track','PageView');</script>\n")
+    return out
+
 def page(title, desc, body, base, canonical, extra_head="", pid=""):
     return f"""<!doctype html>
 <html lang="en">
@@ -69,7 +100,7 @@ def page(title, desc, body, base, canonical, extra_head="", pid=""):
 <meta property="og:url" content="{SITE}{canonical}">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="{base}css/style.css">
-{extra_head}</head>
+{track_head()}{extra_head}</head>
 <body data-base="{base}" data-pid="{e(pid)}">
 
 <header>
@@ -77,9 +108,10 @@ def page(title, desc, body, base, canonical, extra_head="", pid=""):
   <div class="nav">
     <a href="{base}index.html" class="brand">{e(BRAND)}<small>by Gujarat Bio Organics Pvt. Ltd.</small></a>
     <nav class="nav-links">
-      <a href="{base}products.html">Products</a>
-      <a href="{base}index.html#categories">Categories</a>
-      <a href="{base}index.html#how">How to Order</a>
+      <a href="{base}products.html">Shop</a>
+      <a href="{base}crops/mango/">Crop guides</a>
+      <a href="{base}dose-calculator/">Dose calculator</a>
+      <a href="{base}about/">About</a>
       <a href="{base}cart.html" class="cart-btn">Cart <span class="cart-count">0</span></a>
     </nav>
   </div>
@@ -102,6 +134,8 @@ def page(title, desc, body, base, canonical, extra_head="", pid=""):
         <a href="tel:+{WA}">Call us</a>
         <a href="{base}policies.html">Shipping and returns</a>
         <a href="{base}policies.html#privacy">Privacy and terms</a>
+        <a href="{base}about/">About Kisan Haat</a>
+        <a href="{base}crops/mango/">Mango guides</a>
       </div>
     </div>
     <div class="fine">© Gujarat Bio Organics Pvt. Ltd. Results depend on crop, soil and season. Farmer experiences on this site are individual reports, not guarantees. Always follow label directions.</div>
@@ -208,6 +242,106 @@ for slug, name, f, intro in CATS:
                f"Buy {name.lower()} online from the manufacturer, Gujarat Bio Organics. {len(items)} grades, pan-India delivery, order on WhatsApp.",
                body, base, f"/category/{slug}/", ld))
 
+
+# ---------- crop pillar + guides ----------
+CROPS = {"mango": ("Mango", "Mango farming guide: from harvest to flowering and fruit set",
+                   "Practical mango farming guides for Indian growers: shoot maturity, irrigation, nutrition, flowering, hoppers, powdery mildew and fruit drop.")}
+def guide_links(crop, stage, base):
+    return "".join(f'<li><a href="{base}guides/{g["slug"]}/">{e(g["title"])}</a><span>{e(g["desc"])}</span></li>'
+                   for g in GUIDES if g["crop"] == crop and g["stage"] == stage)
+for crop, (cname, ctitle, cdesc) in CROPS.items():
+    base = "../../"
+    body = content(f"crops/{crop}.html", base)
+    import re as _re
+    body = _re.sub(r"\{\{links:([a-z-]+)\}\}", lambda m: guide_links(crop, m.group(1), base), body)
+    html_ = f"""
+<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › Crop guides › {e(cname)}</nav>
+  <h1>{e(ctitle)}</h1>
+  {body}
+</div></section>"""
+    write(f"crops/{crop}/index.html", page(f"{ctitle} | {BRAND}", cdesc, html_, base, f"/crops/{crop}/",
+          jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": ctitle, "description": cdesc,
+                  "hasPart": [{"@type": "Article", "headline": g["title"], "url": f"{SITE}/guides/{g['slug']}/"} for g in GUIDES if g["crop"] == crop]})))
+
+for g in GUIDES:
+    base = "../../"
+    cname = CROPS[g["crop"]][0]
+    sibs = [x for x in GUIDES if x["crop"] == g["crop"] and x is not g]
+    body = content(f"guides/{g['slug']}.html", base)
+    html_ = f"""
+<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › <a href="{base}crops/{g['crop']}/">{e(cname)}</a> › {e(g['title'])}</nav>
+  <h1>{e(g['title'])}</h1>
+  <p class="byline">Kisan Haat crop team, Gujarat Bio Organics · {e(g['date'])}</p>
+  {body}
+  <div class="ask"><b>Have a question about your orchard?</b><p>Send your crop, stage and a photo on WhatsApp.</p>
+  <a class="btn btn-wa" href="https://wa.me/{WA}?text={e('Namaste 🙏 I read: ' + g['title'])}">Ask on WhatsApp</a></div>
+  <h2>More {e(cname.lower())} guides</h2>
+  <ul class="guide-links">{''.join(f'<li><a href="{base}guides/{x["slug"]}/">{e(x["title"])}</a></li>' for x in sibs)}</ul>
+</div></section>"""
+    ld = jsonld({"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
+                 "datePublished": g["date"], "author": ORG, "publisher": ORG, "mainEntityOfPage": f"{SITE}/guides/{g['slug']}/"})
+    write(f"guides/{g['slug']}/index.html", page(f"{g['title']} | {BRAND}", g["desc"], html_, base, f"/guides/{g['slug']}/", ld))
+
+# ---------- about ----------
+base = "../"
+write("about/index.html", page(f"About {BRAND}: vision, mission and values", "Kisan Haat is the farmer store of Gujarat Bio Organics, making organic and biological farm inputs in Bhavnagar since 2006.",
+      f'<section><div class="container article"><nav class="crumbs"><a href="{base}index.html">Home</a> › About</nav><h1>About {e(BRAND)}</h1>{content("pages/about.html", base)}</div></section>',
+      base, "/about/", jsonld({"@context": "https://schema.org", "@type": "AboutPage", "name": f"About {BRAND}", "about": ORG})))
+
+# ---------- dose calculator ----------
+base = "../"
+calc = f"""
+<section><div class="container article">
+  <nav class="crumbs"><a href="{base}index.html">Home</a> › Dose calculator</nav>
+  <h1>Dose and pack calculator</h1>
+  <p class="lead">Enter the dose from the label and the size of your job. The calculator works out the total quantity and the packs to buy, and puts them in your cart.</p>
+  <div class="calc">
+    <div class="tabs"><button class="chip active" data-mode="spray" type="button">Spray or drench (per pump)</button><button class="chip" data-mode="soil" type="button">Soil or basal (per acre)</button></div>
+    <label>Product<select id="c-product"></select></label>
+    <div class="m-spray">
+      <label>Pump or tank size<select id="c-pump"><option value="15">15 L pump</option><option value="16">16 L pump</option><option value="20">20 L pump</option><option value="200">200 L drum</option><option value="1000">1000 L tank</option></select></label>
+      <label>Dose per pump or tank, from the label (ml)<input id="c-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 30"></label>
+      <label>Number of pumps or tanks you will spray<input id="c-count" type="number" inputmode="numeric" min="0" step="1" placeholder="for example 20"></label>
+      <label>Number of sprays this season<input id="c-rounds" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+    </div>
+    <div class="m-soil" hidden>
+      <label>Dose per acre, from the label (kg or litre)<input id="c-acre-dose" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 4"></label>
+      <label>Area (acres)<input id="c-acres" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 2.5"></label>
+      <label>Number of applications this season<input id="c-apps" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+    </div>
+    <div id="c-result" class="result" aria-live="polite"><p>Fill in the dose and size of your job to see what to buy.</p></div>
+  </div>
+  <div class="note">Always use the dose on the product label or the one our team gives you for your crop. If you are not sure of the dose, ask on WhatsApp before you buy.</div>
+</div></section>
+<script src="{base}js/calculator.js"></script>"""
+write("dose-calculator/index.html", page(f"Fertiliser dose and pack calculator | {BRAND}",
+      "Work out how much biostimulant or biofertiliser you need for your pump size, number of pumps or acres, and which packs to buy.",
+      calc, base, "/dose-calculator/", jsonld({"@context": "https://schema.org", "@type": "WebApplication", "name": "Dose and pack calculator",
+      "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}})))
+
+# ---------- kits (only when data/combos.json has kits) ----------
+for k in COMBOS:
+    base = "../../"
+    byid = {p["id"]: p for p in PRODUCTS}
+    rows = "".join(f'<li>{e(byid[i["product"]]["name"]) if i["product"] in byid else e(i["product"])} · {e(i["pack"])} × {int(i.get("qty",1))}</li>' for i in k["items"])
+    write(f"kits/{k['id']}/index.html", page(f"{k['name']} | {BRAND}", k.get("desc", k["name"]),
+          f'<section><div class="container article"><nav class="crumbs"><a href="{base}index.html">Home</a> › Kits › {e(k["name"])}</nav><h1>{e(k["name"])}</h1><p>{e(k.get("desc",""))}</p><ul class="benefits">{rows}</ul><div id="kitbox" data-kit="{e(k["id"])}"></div></div></section>',
+          base, f"/kits/{k['id']}/"))
+
+# ---------- videos and stories (only when data has entries) ----------
+if VIDEOS:
+    base = "../"
+    cards = "".join(f'<figure class="vid"><video controls preload="none" src="{e(v["src"])}" poster="{e(v.get("poster",""))}"></video><figcaption>{e(v["title"])}</figcaption></figure>' for v in VIDEOS)
+    write("videos/index.html", page(f"Field videos | {BRAND}", "Real field videos from farms using Gujarat Bio Organics inputs.",
+          f'<section><div class="container"><h1 class="sec-title">Field videos</h1><div class="grid">{cards}</div></div></section>', base, "/videos/"))
+if STORIES:
+    base = "../"
+    cards = "".join(f'<article class="step story"><p>“{e(x["quote"])}”</p><b>{e(x["farmer_name"])}, {e(x["village"])}, {e(x.get("district",""))}</b><small>{e(x["crop"])} · {e(x.get("season",""))}</small></article>' for x in STORIES)
+    write("stories/index.html", page(f"Farmer stories | {BRAND}", "Farmers share their own experiences in their own words.",
+          f'<section><div class="container"><h1 class="sec-title">Farmer stories</h1><p class="sec-sub">Each story is one farmer\'s own experience. Results vary by farm, soil and season.</p><div class="steps">{cards}</div></div></section>', base, "/stories/"))
+
 # ---------- home ----------
 base = ""
 cat_tiles = "".join(
@@ -250,6 +384,15 @@ home = f"""
     <h2 class="sec-title">Popular products</h2>
     <div class="grid">{''.join(card(p, base) for p in PRODUCTS[:8])}</div>
     <p style="text-align:center;margin-top:26px"><a href="products.html" class="btn btn-green">View all {len(PRODUCTS)} products →</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title">Mango flowering season guides</h2>
+    <p class="sec-sub">Free, practical steps from our crop team for the weeks before and during flowering.</p>
+    <ul class="guide-links">""" + "".join(f'<li><a href="guides/{g["slug"]}/">{e(g["title"])}</a><span>{e(g["desc"])}</span></li>' for g in GUIDES[:4]) + f"""</ul>
+    <p style="text-align:center;margin-top:20px"><a class="btn btn-green" href="crops/mango/">All mango guides</a> <a class="btn btn-accent" href="dose-calculator/">Dose calculator</a></p>
   </div>
 </section>
 
@@ -302,8 +445,8 @@ write("product.html", """<!doctype html><meta charset="utf-8"><title>Redirecting
 <p><a href="products.html">All products</a></p>""")
 
 # ---------- sitemap + robots ----------
-urls = ["/", "/products.html", "/policies.html"] + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
+urls = ["/", "/products.html", "/policies.html", "/about/", "/dose-calculator/"] + [f"/crops/{c}/" for c in CROPS] + [f"/guides/{g['slug']}/" for g in GUIDES] + [f"/kits/{k['id']}/" for k in COMBOS] + (["/videos/"] if VIDEOS else []) + (["/stories/"] if STORIES else []) + [f"/category/{s}/" for s, *_ in CATS] + [f"/product/{p['id']}/" for p in PRODUCTS]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-write("robots.txt", f"User-agent: *\nDisallow: /cart.html\nDisallow: /tools/\nSitemap: {SITE}/sitemap.xml\n")
-print(f"Built {len(PRODUCTS)} product pages, {len(CATS)} category pages, {len(urls)} sitemap URLs")
+write("robots.txt", f"User-agent: *\nDisallow: /cart.html\nDisallow: /tools/*.py\nDisallow: /tools/policies_body.html\nDisallow: /content/\nSitemap: {SITE}/sitemap.xml\n")
+print(f"Built {len(PRODUCTS)} products, {len(CATS)} categories, {len(GUIDES)} guides, {len(COMBOS)} kits, {len(VIDEOS)} videos, {len(STORIES)} stories, {len(urls)} sitemap URLs")
